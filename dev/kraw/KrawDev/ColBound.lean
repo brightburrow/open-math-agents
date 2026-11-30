@@ -24,7 +24,7 @@ namespace KrawDev
 
 open Finset
 
-private lemma s2_pos {n : ℕ} (h : n ≠ 0) : 0 < s2 n := by
+private lemma s2_pos_ne {n : ℕ} (h : n ≠ 0) : 0 < s2 n := by
   unfold s2
   have hne : Nat.digits 2 n ≠ [] := Nat.digits_ne_nil_iff_ne_zero.mpr h
   have h1 := Nat.getLast_digit_ne_zero 2 h
@@ -82,9 +82,9 @@ private theorem col_bound_aux (b m : ℕ) (hm : 2 ^ b - 1 = m) (h g : Fin (2 * m
   have hVj' := padicValNat_two_factorial j'
   have hV3 := binom_val b j j' (by omega) (by omega)
   rw [hm] at hV2 hV2' hV3
-  have hs1 := s2_pos (n := p + 1) (by omega)
-  have hs2 := s2_pos (n := p' + 1) (by omega)
-  have hs3 := s2_pos (n := j + j' + 1) (by omega)
+  have hs1 := s2_pos_ne (n := p + 1) (by omega)
+  have hs2 := s2_pos_ne (n := p' + 1) (by omega)
+  have hs3 := s2_pos_ne (n := j + j' + 1) (by omega)
   have hpos : 1 ≤ p ∨ 1 ≤ p' := by
     rcases hne with hne | hne
     · left; exact card_pos.mpr hne
