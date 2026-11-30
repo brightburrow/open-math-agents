@@ -23,6 +23,18 @@ theorem half_block_eq_sum (m : ℕ) (S : Finset (Fin (2 * m)))
           (((ec.symm j).1.val).castLE (by omega))).permanent =
       ∑ h : Fin (2 * m) → Fin (4 * m),
         (∏ i : Fin (2 * m), Rn (4 * m) (2 * i.val) (h i).val) * N S (fun i => (h i).val) := by
-  sorry
+  rw [← Matrix.permanent_transpose, Matrix.permanent]
+  simp only [Matrix.transpose_apply, Matrix.of_apply, krawtchouk_eq_sum_Rn, Fin.val_castLE]
+  simp_rw [Finset.sum_range (fun k => Rn (4 * m) _ k * _), Finset.prod_univ_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro h _
+  simp_rw [Finset.prod_mul_distrib]
+  rw [← Finset.mul_sum]
+  congr 1
+  unfold N
+  exact Equiv.sum_comp (Equiv.equivCongr (Equiv.refl _) ec.symm)
+    (fun e : Fin (2 * m) ≃ ({j // j ∈ S} × Fin 2) =>
+      ∏ i, ((((e i).1 : Fin (2 * m)) : ℕ).choose (h i).val : ℤ))
 
 end KrawDev
