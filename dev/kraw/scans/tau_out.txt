@@ -1,0 +1,49 @@
+m=6 (a=1) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=10 (a=1) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=12 (a=2) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=2', 'Ecol=-1', 'rowdef=0'), (1, ((1,),), 1, 'tau=2', 'Ecol=-1', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=1', 'Ecol=1', 'rowdef=0')]
+m=14 (a=1) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=20 (a=2) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=2', 'Ecol=-1', 'rowdef=0'), (1, ((1,),), 1, 'tau=2', 'Ecol=-1', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=1', 'Ecol=1', 'rowdef=0')]
+m=24 (a=3) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=3', 'Ecol=-2', 'rowdef=0'), (1, ((1,),), 1, 'tau=3', 'Ecol=-2', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=2', 'Ecol=0', 'rowdef=0')]
+m=40 (a=3) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=3', 'Ecol=-2', 'rowdef=0'), (1, ((1,),), 1, 'tau=3', 'Ecol=-2', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=2', 'Ecol=0', 'rowdef=0')]
+m=48 (a=4) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=4', 'Ecol=-3', 'rowdef=0'), (1, ((1,),), 1, 'tau=4', 'Ecol=-3', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=3', 'Ecol=-1', 'rowdef=0')]
+m=96 (a=5) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=5', 'Ecol=-4', 'rowdef=0'), (1, ((1,),), 1, 'tau=5', 'Ecol=-4', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=4', 'Ecol=-2', 'rowdef=0')]
+m=258 (a=1) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=1026 (a=1) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = -3; worst: [(-3, ((1,), (8,), (8, 8)), 1, 'tau=1', 'Ecol=5', 'rowdef=-9'), (-3, ((1,), (8,), (8, 8)), 2, 'tau=1', 'Ecol=5', 'rowdef=-9'), (-3, ((1,), (8,), (8, 8)), 5, 'tau=1', 'Ecol=5', 'rowdef=-9')]
+m=384 (a=7) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=7', 'Ecol=-6', 'rowdef=0'), (1, ((1,),), 1, 'tau=7', 'Ecol=-6', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=6', 'Ecol=-4', 'rowdef=0')]
+m=192 (a=6) labels<=12 rows<=4: 11998 shapes, 89984 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=6', 'Ecol=-5', 'rowdef=0'), (1, ((1,),), 1, 'tau=6', 'Ecol=-5', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=5', 'Ecol=-3', 'rowdef=0')]
+  File "<string>", line 1
+    print(4 13 + 3*2**)
+          ^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  File "<string>", line 1
+    print(8 25 + 3*2**)
+          ^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  File "<string>", line 1
+    print(16 49 + 3*2**)
+          ^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  File "<string>", line 1
+    print(4 10 + 3*2**)
+          ^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  File "<string>", line 1
+    print(6 19 + 3*2**)
+          ^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+  File "<string>", line 1
+    print(6 23 + 3*2**)
+          ^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+m=24580 (a=2) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=2', 'Ecol=-1', 'rowdef=0'), (1, ((1,),), 1, 'tau=2', 'Ecol=-1', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=1', 'Ecol=1', 'rowdef=0')]
+m=100663304 (a=3) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=3', 'Ecol=-2', 'rowdef=0'), (1, ((1,),), 1, 'tau=3', 'Ecol=-2', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=2', 'Ecol=0', 'rowdef=0')]
+m=1688849860263952 (a=4) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=4', 'Ecol=-3', 'rowdef=0'), (1, ((1,),), 1, 'tau=4', 'Ecol=-3', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=3', 'Ecol=-1', 'rowdef=0')]
+m=3076 (a=2) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=2', 'Ecol=-1', 'rowdef=0'), (1, ((1,),), 1, 'tau=2', 'Ecol=-1', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=1', 'Ecol=1', 'rowdef=0')]
+m=1572870 (a=1) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=25165830 (a=1) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=98 (a=1) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=0', 'Ecol=2', 'rowdef=0')]
+m=221360928884514619408 (a=4) labels<=8 rows<=4: 2780 shapes, 20656 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=4', 'Ecol=-3', 'rowdef=0'), (1, ((1,),), 1, 'tau=4', 'Ecol=-3', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=3', 'Ecol=-1', 'rowdef=0')]
+m=12 (a=2) labels<=4 rows<=6: 1954 shapes, 35856 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=2', 'Ecol=-1', 'rowdef=0'), (1, ((1,),), 1, 'tau=2', 'Ecol=-1', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=1', 'Ecol=1', 'rowdef=0')]
+m=24 (a=3) labels<=4 rows<=6: 1954 shapes, 35856 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=3', 'Ecol=-2', 'rowdef=0'), (1, ((1,),), 1, 'tau=3', 'Ecol=-2', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=2', 'Ecol=0', 'rowdef=0')]
+m=48 (a=4) labels<=4 rows<=6: 1954 shapes, 35856 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=4', 'Ecol=-3', 'rowdef=0'), (1, ((1,),), 1, 'tau=4', 'Ecol=-3', 'rowdef=0'), (2, ((1,), (2,)), 1, 'tau=3', 'Ecol=-1', 'rowdef=0')]
+m=258 (a=1) labels<=4 rows<=6: 1954 shapes, 35856 cases; min LHS_tau = 1; worst: [(1, ((1,),), 0, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,),), 1, 'tau=1', 'Ecol=0', 'rowdef=0'), (1, ((1,), (1,), (1,), (1,), (1,)), 0, 'tau=0', 'Ecol=1', 'rowdef=0')]
