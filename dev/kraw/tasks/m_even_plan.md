@@ -33,3 +33,20 @@ product-of-binomials expansion, and the hockey-stick sum. That's several days. (
    v2(shape column sum) − (termwise bound) − a. Is it ≥ −(something small), and is E₁ − a + that ≥ 1?
 3. Robustness: mixed multisets with ≥ 4 rows at m ∈ {96, 192, 384, 258, 1026}, and labels up to 40 for single rows
    at m up to 5000.
+
+## Lemma B, paper (EliteDesk, 22:30Z)
+Shape sum D = Σ_π μ(π) ∏_{β∈π} T_β, T_β = Σ_{c<2m} ∏_{b∈β} w_b(c). Every label is ≥ 1, so
+∏_{b∈β} w_b(c) = Σ_t α_{β,t} C(c,t) with α ∈ ℕ supported on t ∈ [max label in β, sum of labels in β], and
+T_β = Σ_t α_{β,t} C(2m, t+1). Hence v2 T_β ≥ τ_β := min_{t ∈ supp α_β} v2 C(2m, t+1), and since every π has ≥ 1 block
+and the other factors are integers: **v2 D ≥ min_β τ_β ≥ τ := min over t ∈ [1, K] reachable of v2 C(2m, t+1)**,
+K = total label sum. Note v2 C(2m, t+1) = 1 + a − v2(t+1) + v2 C(2m−1, t).
+(Crude: ≥ a + 1 − ⌊log2(K+1)⌋. Too weak for one row with a large label, where the exact value C(2m,k+1) is needed.)
+
+**Inequality to prove (with the τ form):** for every term, E₁ − a + Σ_rows (g(k_r) − 2) + τ_shape ≥ 1, where
+τ_shape = min over blocks β of the shape's Möbius blocks... simplest provable version: τ_shape := min over t in
+[max label, K] of v2 C(2m, t+1) with α_t ≠ 0 (single-block π, coarsest; all others are ≥ it).
+
+Mac check (Sonnet): compute, for even m in the scan set and the cap-max spike m's, min over terms of
+LHS_τ = E₁ − a + Σ(g−2) + min_{β} min_{t∈supp α_β} v2 C(2m,t+1), using the exact supports of α (products of
+C(c,k)). Report the min and the worst cases. If LHS_τ ≥ 1 everywhere, Lemma B in τ form is what we formalize
+(no exact D needed). If not, report where it fails and by how much.
