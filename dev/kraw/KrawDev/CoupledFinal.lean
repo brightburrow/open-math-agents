@@ -25,7 +25,23 @@ theorem core_high_lo_big (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A
     (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
         Fm A e ((p' + 1) / 2) ≤
       3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
-  sorry
+  -- With `e ≤ 6A + 4` the crude bounds `Ψ A ≤ 2A`, `Ψ B ≤ 2B`, `B ≤ Ψ B` suffice:
+  -- the slack is `4Br + 3ρ + κ + ⌊3j'/2⌋ + Bj ≥ 0`.
+  have hr : 2 * A + 2 ≤ (p + 1) / 2 := le_trans hu (min_le_left _ _)
+  have hq : 2 * A + 2 ≤ (j + j' + 1) / 2 := le_trans hu (min_le_right _ _)
+  rw [Fm_high_eq A e _ hq, Fm_high_eq A e _ hr, Fm_high_eq A e j (by omega)]
+  have hside : Fm A e ((p' + 1) / 2) ≤ Fm A e j' := by
+    unfold Fm
+    rw [if_pos (by omega), if_pos hj'A]
+    unfold Mlow
+    exact Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
+  have hA := psic_le_two e A
+  have hBq := psic_le_two e (((j + j' + 1) / 2 - (2 * A + 2)) / 2)
+  have hBr := psic_le_two e (((p + 1) / 2 - (2 * A + 2)) / 2)
+  have hBj : (j - (2 * A + 2)) / 2 ≤ Psic e ((j - (2 * A + 2)) / 2) := by
+    rw [psic_formula e _ he1]
+    omega
+  omega
 
 /-- **GC1′** -/
 theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (he' : e ≤ 6 * A + 4)
