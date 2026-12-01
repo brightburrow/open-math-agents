@@ -1,5 +1,6 @@
 import KrawDev.Coupled
 import KrawDev.Dominant
+import KrawDev.Valuations
 
 /-!
 # CL. Toward `core_low` (the case `u ≤ i*` of GC1)
@@ -261,6 +262,23 @@ theorem block_lower_exact (A e s0 a b : ℕ) (hsa : s0 < a) (hab : a ≤ b) (hbA
   rw [show a - s0 - 1 = a - 1 - s0 by omega] at hsum
   omega
 
+private lemma sum_v_succ_cl (n : ℕ) :
+    ∑ t ∈ range n, padicValNat 2 (t + 1) = padicValNat 2 n.factorial := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ih, Nat.factorial_succ,
+      padicValNat.mul (by omega) (Nat.factorial_ne_zero _)]
+    ring
+
+private lemma psic_le_two_cl (K x : ℕ) : Psic K x ≤ 2 * x := by
+  have h1 : Psic K x ≤ ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) :=
+    sum_le_sum fun _ _ => min_le_left _ _
+  have h2 : ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) = x + padicValNat 2 x.factorial := by
+    rw [sum_add_distrib, sum_const, card_range, smul_eq_mul, mul_one, sum_v_succ_cl]
+  have h3 := padicValNat_two_factorial x
+  omega
+
 /-- **CL4 (pure core, `D < o - 1`)**: everything relative to the local dominant `s0` of `[0, o)`,
 with `K = m_{s0} = min (1 + v₂ (A - s0)) e`. Checked in C (`dev/kraw/scans`): full search `j ≤ 200`
 (all `s0 < o`, `K ≤ 8 s0 + 2`), targeted `j` near `1024, 2048, 4096, 8192` (`s0 ≥ o - 3`,
@@ -282,7 +300,20 @@ theorem core_low_smallD_pure (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 
       3 * p / 2 + j + (3 * p' / 2 + j') + Psic K (j / 2 - 1 - s0) +
         ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
           (if s = s0 then K else min (1 + padicValNat 2 (ndist s s0)) K) := by
-  sorry
+  -- With `K ≤ 6 s0 + 4` crude bounds suffice: `Ψc ≤ 2x`, the block term dominates the `w'`-term
+  -- (`w ≤ j`), and `j + j' ≥ 2q - 1 ≥ 4o - 1`, `p ≥ j`.
+  have hqj : (j + j' + 1) / 2 ≤ j := by omega
+  have hrj : (p + 1) / 2 ≤ j := by omega
+  have hwj : max ((p + 1) / 2) ((j + j' + 1) / 2) ≤ j := max_le hrj hqj
+  have hur := min_le_left ((p + 1) / 2) ((j + j' + 1) / 2)
+  have huq := min_le_right ((p + 1) / 2) ((j + j' + 1) / 2)
+  have hA := psic_le_two_cl K s0
+  have hB := psic_le_two_cl K (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0)
+  have hmono := psic_mono K (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0)
+    (j / 2 - 1 - s0) (by omega)
+  generalize min ((p + 1) / 2) ((j + j' + 1) / 2) = u at *
+  generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
+  omega
 
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
