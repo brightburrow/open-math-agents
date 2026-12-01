@@ -1,0 +1,19 @@
+Even m: cap condition, double-spike family, combined shape test (Sonnet).  Scripts: e1dbl.py, shapes_label1.py, e1adv.py, e1scan.c.
+Notation: i even, t = 4i (t = 0 mod 8).  Weight-fail condition for n = 0 mod 8 (empirical, = G4 analogue): v2(m-i) >= 4i-1+v2(i)
+  <=> v2(n-t) >= t + v2(t) - 1  (t=8: v2(n-8) >= 10; t=16: v2(n-16) >= 19).  [NOT the odd-case "t+1".]
+  Below 1e7: 1,249,978 even non-power n; weight fails for 9,784 (9,765 first at label 8, 19 first at label 16).
+
+1. Even-m double-spike family in closed form (m = 2A + 2^e*odd; secondary at even index 2*ss, A = ss + 2^(V-1)*odd', V = 1+v2(A-ss) <= e;
+   a_{2s} = min(1 + v2(A-s), e), a_0 := 0, F'(k) via Psic):
+   * primary at the WEIGHT cap e = 4*(2A)-2+v2(2A): min E1 = -12 (ss=4, V=33), -5 (ss=3, V=23), -3 (ss=2, V=16): FAILS (same as odd case).
+   * primary only capped by Cap3 e <= 3*(2A)+1, secondary anywhere up to its weight cap 4*(2ss)-2+v2(2ss): min E1 = 1 for ss <= 4, all V: OK.
+   * single spike at i* = 16, 32 at the weight cap: E1 = -1 (e1adv.py), OK under e <= 3i*+1.
+   * i* in {2,4,6} (cap_w = 7, 16, 23 vs 3i+1 = 7, 13, 19): E1 >= 1 for every e up to the weight cap (single spike), and the double-spike family needs
+     A >= 2^(V-1) so A is large: i0 = 8 suffices (the cap is only needed on the primary at even i* >= 8).
+2. n-form of the needed cap:  v2(n - t) <= 3t/4 + 3  for t = 0 mod 8, t >= 32  (i = t/4 even >= 8).
+   Extra exceptions below 1e7 beyond the weight failures:  cap for t >= 32: 0;  cap for t >= 16: 135 (all t = 16, e.g. n = 65552 = 16 + 2^16, v2 = 16 > 15);
+   cap for t >= 8: 135 (same).  Reason for 0: n < 1e7 < 2^24 forces v2(n-t) <= 23 < 3*32/4+3 = 27.
+3. Combined per-shape test at cap-max spike (m = i* + 3*2^(3i*+1), i* = 4, 8, 16; also e = 3i*-2, e = 12), label-1 shapes (u singles (1) + v pairs (1,1)), exact S
+   via Faulhaber/log-exp, shapes with u+v <= i*+3 (so the spike is visible in F): min over spike-visible shapes of Etot = E_col + v2(S) is 17 (i*=4), 33 (i*=8), 65 (i*=16)
+   [57 at i*=16, e=12]; overall min Etot = 1 at the trivial single block.  The spike makes E_col larger there, so the -2 shape slack never coexists with a tight E1 in this family.
+   Limits: only label-1 shapes (labels 6.. need windows of >= 2*i* rows, out of reach for enumeration); spike for i* = 8, 16 is invisible to <= 4-row shapes.
