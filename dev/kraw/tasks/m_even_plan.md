@@ -50,3 +50,17 @@ Mac check (Sonnet): compute, for even m in the scan set and the cap-max spike m'
 LHS_τ = E₁ − a + Σ(g−2) + min_{β} min_{t∈supp α_β} v2 C(2m,t+1), using the exact supports of α (products of
 C(c,k)). Report the min and the worst cases. If LHS_τ ≥ 1 everywhere, Lemma B in τ form is what we formalize
 (no exact D needed). If not, report where it fails and by how much.
+
+## Result of the τ check (Mac e3e17c8ef6) and the route (EliteDesk 22:30Z)
+LHS_τ = E_col + Σ(g−2) + τ ≥ 1 for every weight-OK even m tested, min 1 only at trivial shapes. So we formalize the τ form:
+**(B′)** v2 Σ_shape ≥ τ_shape (Möbius + product basis + Σ_{c<2m} C(c,t) = C(2m,t+1) + "integer factors ≥ 0");
+**(A′)** the arithmetic inequality LHS_τ ≥ 1.
+
+Key observation for (A′): for m = 2m′ even, v2(m − i) = 0 for odd i, and v2(m − 2s) = 1 + v2(m′ − s), with
+v2(m) = 1 + v2(m′) at s = 0. So F_even(k) = Σ_{s < ⌈k/2⌉} (1 + v2(m′ − s)) = Mlow m′ ∞ ⌈k/2⌉ = Fm m′ e (k + 1)
+for k ≤ m (window below i* = 2m′ + 1). This is the odd-case low model (Coupled.lean, A := m′) shifted by one index, and
+the in-window dominant spike plays the role of s0 in core_low. Plan: restate E_col for even m as the odd model at
+shifted arguments (j+1, r+1, q+1, …), then redo core_low-style casework. CL4-type tight cases need the cap
+(t ≥ 32 ⇔ even i ≥ 8 ⇔ s ≥ 4), and τ + Σ(g−2) are extra slack terms.
+Next: paper casework for (A′) (EliteDesk), then Lean split into Sonnet tasks: (B′) combinatorics [new file
+ColumnExact.lean], (A′) arithmetic [EvenMargin.lean], assembly [EvenFamily.lean], reduction R1.H1.R1.H2.R1.
