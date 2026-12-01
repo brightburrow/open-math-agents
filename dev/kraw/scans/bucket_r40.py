@@ -46,7 +46,7 @@ def run(m, k, R):
             if dp[r][J]:
                 col = (col + dp[r][J] * (comb(2 * m - J, m) & MASK)) & MASK
         vcol = v2(col) + v2(factorial(r))
-        er = e[r] * factorial(r)
+        er = e[r]   # sum over SUBSETS of r rows (functions h), not labelled slots
         vrow = r * wk + v2(er.numerator) - v2(er.denominator)
         E = vrow + vfact(2 * m) + vfact(2 * m - r) + vcol - base
         out.append((r, E, vrow, vcol))

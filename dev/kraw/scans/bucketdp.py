@@ -6,7 +6,7 @@ Row side:  per-term  = sum of min gains;  bucket = v2( sum over injective row as
 E = row + v((2m-p)!) + v((2m-p')!) + v(Col) - 2 v((2m)!) - s2(m)."""
 import sys
 from fractions import Fraction
-from math import comb
+from math import comb, factorial
 MOD = 160
 MASK = (1 << MOD) - 1
 
@@ -78,7 +78,9 @@ def row_bucket_v(m, Cnt):
     # each assignment of distinct rows to the (distinguishable) labelled rows counted with multiplicity
     zero = tuple(0 for _ in labels)
     tot = dp.get(zero, Fraction(0))
-    return v2frac(tot) if tot != 0 else 10**6
+    # the DP counts injective maps of LABELLED slots to rows: every function h is counted prod c_k! times
+    corr = sum(v2(factorial(c)) for c in Cnt.values())
+    return (v2frac(tot) - corr) if tot != 0 else 10**6
 
 def min_gain(m, k):
     mu = 4 * m - 1
