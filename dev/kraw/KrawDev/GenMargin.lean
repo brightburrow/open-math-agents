@@ -21,16 +21,24 @@ theorem window_model (m : ℕ) (hm : m % 2 = 1)
     (hP3 : ∀ i, 1 ≤ i → i < m → padicValNat 2 (m - i) ≤ 4 * i - 2)
     (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (K : ℕ) (hK : K ≤ m) :
     ∃ A e, 1 ≤ e ∧ e ≤ 8 * A + 2 ∧ e ≤ 6 * A + 4 ∧ (∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) ∧
+      (∀ i, 1 ≤ i → aseq A e i ≤ 3 * i + 1) ∧
       ∀ k ≤ K, padicValNat 2 (m.descFactorial k) = Fs A e k := by
   -- it suffices to match the sequences on the window
   suffices hseq : ∃ A e, 1 ≤ e ∧ e ≤ 8 * A + 2 ∧ e ≤ 6 * A + 4 ∧ (∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) ∧
-      ∀ i < K, padicValNat 2 (m - i) = aseq A e i by
-    obtain ⟨A, e, h1, h2, h2', h3, h4⟩ := hseq
-    refine ⟨A, e, h1, h2, h2', h3, fun k hk => ?_⟩
+      (∀ i, 1 ≤ i → aseq A e i ≤ 3 * i + 1) ∧ ∀ i < K, padicValNat 2 (m - i) = aseq A e i by
+    obtain ⟨A, e, h1, h2, h2', h3, h3', h4⟩ := hseq
+    refine ⟨A, e, h1, h2, h2', h3, h3', fun k hk => ?_⟩
     rw [descFactorial_padicVal_sum m k (by omega), Fs]
     exact Finset.sum_congr rfl fun i hi => h4 i (by simp at hi; omega)
   by_cases hK2 : K ≤ 1
-  · refine ⟨0, 1, le_refl _, by norm_num, by norm_num, ?_, ?_⟩
+  · refine ⟨0, 1, le_refl _, by norm_num, by norm_num, ?_, ?_, ?_⟩
+    · intro i hi
+      unfold aseq
+      split_ifs with h1 h2
+      · omega
+      · have : min (padicValNat 2 (ndist i (2 * 0 + 1))) 1 ≤ 1 := min_le_right _ _
+        omega
+      · omega
     · intro i hi
       unfold aseq
       split_ifs with h1 h2
@@ -74,17 +82,34 @@ theorem window_model (m : ℕ) (hm : m % 2 = 1)
       · omega
       · have := hcap is (by omega) (by omega) (by omega)
         omega
-    refine ⟨A, e, he1, he8, he6, ?_, hmatch⟩
-    intro i hi
-    by_cases hiK : i < K
-    · rw [← hmatch i hiK]
-      exact hP3 i hi (by omega)
-    · unfold aseq
-      split_ifs with h1 h2
-      · omega
-      · have : min (padicValNat 2 (ndist i (2 * A + 1))) e ≤ e := min_le_right _ _
-        omega
-      · omega
+    refine ⟨A, e, he1, he8, he6, ?_, ?_, hmatch⟩
+    · intro i hi
+      by_cases hiK : i < K
+      · rw [← hmatch i hiK]
+        exact hP3 i hi (by omega)
+      · unfold aseq
+        split_ifs with h1 h2
+        · omega
+        · have : min (padicValNat 2 (ndist i (2 * A + 1))) e ≤ e := min_le_right _ _
+          omega
+        · omega
+    · intro i hi
+      by_cases hiK : i < K
+      · rw [← hmatch i hiK]
+        by_cases hi2 : i % 2 = 0
+        · rw [padicVal_even_index m i hm hi2 (by omega)]
+          omega
+        · by_cases hi1 : i = 1
+          · subst hi1
+            have := hP3 1 le_rfl (by omega)
+            omega
+          · exact hcap i (by omega) (by omega) (by omega)
+      · unfold aseq
+        split_ifs with h1 h2
+        · omega
+        · have : min (padicValNat 2 (ndist i (2 * A + 1))) e ≤ e := min_le_right _ _
+          omega
+        · omega
 
 set_option maxHeartbeats 1000000 in
 /-- **GM1** (from GC1 via `window_model`). -/
@@ -98,8 +123,9 @@ theorem margin_gen (m : ℕ) (hm : m % 2 = 1)
         padicValNat 2 (m.descFactorial ((p' + 1) / 2)) ≤
       3 * p / 2 + j + padicValNat 2 (m.descFactorial j) +
         (3 * p' / 2 + j' + padicValNat 2 (m.descFactorial j')) := by
-  obtain ⟨A, e, he1, he, he6, hP3', hF⟩ := window_model m hm hP3 hcap (max j j') (max_le hjm hjm')
-  have h := coupled_margin_cap A e he1 he he6 hP3' p j p' j' hj hp hj' hp' hne
+  obtain ⟨A, e, he1, he, he6, hP3', hcapA, hF⟩ :=
+    window_model m hm hP3 hcap (max j j') (max_le hjm hjm')
+  have h := coupled_margin_cap A e he1 he he6 hP3' hcapA p j p' j' hj hp hj' hp' hne
   rw [hF _ (by omega), hF _ (by omega), hF _ (by omega), hF _ (by omega), hF _ (by omega)]
   exact h
 
