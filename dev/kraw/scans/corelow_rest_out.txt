@@ -1,0 +1,11 @@
+sequences tested: 4129, J=150
+[D<o-1, j<=i*, small A] min E = 7
+   at S A=257 e=9 p=7 j=4 p'=3 j'=3 | u=4 w=4 o=2 D=0 | s0=1 (v2=8, m=9) not in [r'/2,j'/2)=[1,1)
+[j > i* (small A)] min E = 5
+   at S A=0 e=1 p=2 j=2 p'=0 j'=0 | u=1 w=1 o=0 D=1 | s0=0 (v2=-1, m=-1) not in [r'/2,j'/2)=[0,0)
+[D<o-1, huge A (spike)] min E = 5
+   at H A=2 e=18 p=11 j=8 p'=3 j'=3 | u=6 w=6 o=3 D=1 | s0=2 (v2=17, m=18) not in [r'/2,j'/2)=[1,1)
+[D<o-1 with o>=2 (any A)] min E = 5
+   at H A=2 e=18 p=11 j=8 p'=3 j'=3 | u=6 w=6 o=3 D=1 | s0=2 (v2=17, m=18) not in [r'/2,j'/2)=[1,1)
+[D<o-1 with s0 IN [r'/2, j'/2) (any A)] min E = 15
+   at S A=2 e=1 p=7 j=5 p'=2 j'=2 | u=4 w=4 o=2 D=0 | s0=0 (v2=1, m=1) IN [r'/2,j'/2)=[0,1)
