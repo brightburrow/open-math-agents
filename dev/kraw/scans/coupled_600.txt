@@ -1,0 +1,3 @@
+K=600: 3296 (i*, e) configurations pass P3
+min E overall = 1 at i*=1 e=1 j=0 j'=1
+min E with max(j,j') > i* = 3 at i*=1 e=2 j=0 j'=3
