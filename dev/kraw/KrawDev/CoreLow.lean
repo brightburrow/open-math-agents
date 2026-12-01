@@ -389,6 +389,40 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
   omega
 
+private lemma sum_v2_succ_hj (n : ℕ) :
+    ∑ t ∈ range n, padicValNat 2 (t + 1) = padicValNat 2 n.factorial := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ih, Nat.factorial_succ,
+      padicValNat.mul (by omega) (Nat.factorial_ne_zero _)]
+    ring
+
+private lemma psic_le_two_hj (K x : ℕ) : Psic K x ≤ 2 * x := by
+  have h1 : Psic K x ≤ ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) :=
+    sum_le_sum fun _ _ => min_le_left _ _
+  have h2 : ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) = x + padicValNat 2 x.factorial := by
+    rw [sum_add_distrib, sum_const, card_range, smul_eq_mul, mul_one, sum_v2_succ_hj]
+  have h3 := sub_one_mul_padicValNat_factorial (p := 2) x
+  have h4 := Nat.digit_sum_le 2 x
+  omega
+
+private lemma Fm_mono_hj (A e k l : ℕ) (h : k ≤ l) : Fm A e k ≤ Fm A e l := by
+  rw [← Fs_eq_Fm, ← Fs_eq_Fm]
+  unfold Fs
+  exact sum_le_sum_of_subset (range_mono h)
+
+private lemma Fm_low_le_hj (A e k : ℕ) (hk : k ≤ 2 * A + 1) : Fm A e k ≤ 2 * A := by
+  have : Fm A e k ≤ Fm A e (2 * A + 1) := Fm_mono_hj A e k _ hk
+  have h2 : Fm A e (2 * A + 1) = Psic e A := by
+    unfold Fm; rw [if_pos le_rfl, show (2 * A + 1) / 2 = A by omega, mlow_full_eq_psic]
+  have := psic_le_two_hj e A
+  omega
+
+private lemma Fm_high_hj (A e k : ℕ) (hk : 2 * A + 2 ≤ k) :
+    Fm A e k = Psic e A + e + Psic e ((k - (2 * A + 2)) / 2) := by
+  unfold Fm; rw [if_neg (by omega), mlow_full_eq_psic, ghigh_eq_psic]
+
 /-- `core_low` when `j > i*` (`u ≤ i*`): EliteDesk / next. -/
 theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
@@ -399,7 +433,26 @@ theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A +
     (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
         Fm A e ((p' + 1) / 2) ≤
       3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
-  sorry
+  have hjF := Fm_high_hj A e j (by omega)
+  have hPA := psic_le_two_hj e A
+  have hr'j' := Fm_mono_hj A e ((p' + 1) / 2) j' (by omega)
+  have hqj : (j + j' + 1) / 2 ≤ j := by omega
+  have hrj : (p + 1) / 2 ≤ j := by omega
+  by_cases hq : (j + j' + 1) / 2 ≤ 2 * A + 1
+  · have hFq := Fm_low_le_hj A e _ hq
+    by_cases hr : (p + 1) / 2 ≤ 2 * A + 1
+    · have hFr := Fm_low_le_hj A e _ hr
+      omega
+    · have hFr := Fm_high_hj A e ((p + 1) / 2) (by omega)
+      have hm := psic_mono e (((p + 1) / 2 - (2 * A + 2)) / 2) ((j - (2 * A + 2)) / 2) (by omega)
+      omega
+  · have hFq := Fm_high_hj A e ((j + j' + 1) / 2) (by omega)
+    have hm := psic_mono e (((j + j' + 1) / 2 - (2 * A + 2)) / 2) ((j - (2 * A + 2)) / 2) (by omega)
+    have hr : (p + 1) / 2 ≤ 2 * A + 1 := by
+      have := min_le_iff.mp hu
+      omega
+    have hFr := Fm_low_le_hj A e _ hr
+    omega
 
 /-- The rest of `core_low`: `D < o - 1` (CL4) or `j > i*`. -/
 theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
