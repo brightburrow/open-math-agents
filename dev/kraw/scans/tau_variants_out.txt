@@ -1,0 +1,10 @@
+Variants of LHS_tau (Sonnet; tau_check3.py).  LHS = E_col + rowterm + tauterm, weight-OK even m, labels <= 12 (<= 8 at spike m's), rows <= 4.
+base  = Ecol + sum(g-2) + tau(exact supports, min over all block subsets)               min 1 everywhere
+V1    = drop sum(g-2)                                                                    FAILS: 0 (a=1), -1 (a>=2), e.g. single label 7: Ecol=-a+1.., tau=0 (C(2m,8) odd), g-2 = 6
+V2a   = tau_crude = min_{t in [1,K]} v2 C(2m,t+1), K = label sum  (with sum(g-2))         min 1 everywhere (same as base)
+V1+V2a, V1+V2b (t in [min label, K])                                                    FAIL: same cases as V1 (0 / -1)
+Cause of V1 failure: for even m, v2 C(4m-1,k) = 0 for every k < 2^(a+2) (mu = 4m-1 has its low a+2 bits all 1), so g(k)-2 = k - 2 + [k odd] exactly:
+  large for k >= 3 (label 7: 6), and these row gains are what pays for tau = 0 (single labels k with C(2m,k+1) odd).
+Smallest per-row cap c in  rowterm = sum min(g(k)-2, c)  that makes (V1-type + exact tau) or (+ tau_crude) work:
+  c = 1 for a = 1 (m = 6, 10, 1572870);  c = 2 for every a >= 2 tested (m = 12, 20, 24, 48, 96, 384, and the cap-max spike m's);  c = 0, 1 fail.
+  Same c for tau exact and tau_crude.  (min(g-2,2) = 0 for k=1, 2? no: g-2 = k-2+[k odd]: k=1:0, k=2:0, k=3:2, k=4:2, k>=5: >=3.)
