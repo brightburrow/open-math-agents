@@ -331,7 +331,48 @@ theorem core_low_smallD_pure_s2 (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K �
       3 * p / 2 + j + (3 * p' / 2 + j') + Psic K (j / 2 - 1 - s0) +
         ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
           (if s = s0 then K else min (1 + padicValNat 2 (ndist s s0)) K) := by
-  sorry
+  by_cases h6 : K ≤ 6 * s0 + 4
+  · exact core_low_smallD_pure K s0 p j p' j' hK1 hK h6 hP3s hj hp hj' hp' hjj hs0 hD
+  · -- only `s0 = 2`, `K ∈ {17, 18}` is left
+    have hs : s0 = 2 := by omega
+    subst hs
+    have hqj : (j + j' + 1) / 2 ≤ j := by omega
+    have hrj : (p + 1) / 2 ≤ j := by omega
+    have hwj : max ((p + 1) / 2) ((j + j' + 1) / 2) ≤ j := max_le hrj hqj
+    have hur := min_le_left ((p + 1) / 2) ((j + j' + 1) / 2)
+    have huq := min_le_right ((p + 1) / 2) ((j + j' + 1) / 2)
+    have hqw := le_max_right ((p + 1) / 2) ((j + j' + 1) / 2)
+    have hrw := le_max_left ((p + 1) / 2) ((j + j' + 1) / 2)
+    have huw := min_le_max (a := (p + 1) / 2) (b := (j + j' + 1) / 2)
+    -- `Ψc_K 2 = min 1 K + min 2 K ≤ 3`
+    have hA : Psic K 2 ≤ 3 := by
+      have h1 : padicValNat 2 1 = 0 := padicValNat_one_right 2
+      have h2 : padicValNat 2 2 = 1 := padicValNat.self (by norm_num)
+      unfold Psic
+      rw [sum_range_succ, sum_range_one]
+      simp only [zero_add, show (1 : ℕ) + 1 = 2 by rfl, h1, h2]
+      have := min_le_left (1 + 0) K
+      have := min_le_left (1 + 1) K
+      omega
+    have hB := psic_le_two_cl K (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - 2)
+    -- the block: `Ψc (j''-3) ≥ Ψc (w'-3) + (j'' - w')`
+    have hsup := psic_superadd K (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - 2)
+      (j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2) hK1
+    rw [show max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - 2 +
+        (j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2) = j / 2 - 1 - 2 by omega] at hsup
+    have hDx : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 ≤
+        Psic K (j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2) := by
+      rw [psic_formula K _ hK1]
+      omega
+    rcases le_total ((p + 1) / 2) ((j + j' + 1) / 2) with h | h
+    · rw [min_eq_left h, max_eq_right h] at *
+      generalize hR : (p + 1) / 2 = R at *
+      generalize hQ : (j + j' + 1) / 2 = Q at *
+      omega
+    · rw [min_eq_right h, max_eq_left h] at *
+      generalize hR : (p + 1) / 2 = R at *
+      generalize hQ : (j + j' + 1) / 2 = Q at *
+      omega
 
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
