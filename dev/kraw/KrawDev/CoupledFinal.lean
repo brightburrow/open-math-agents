@@ -10,7 +10,7 @@ Under the cap `v₂(n - t) ≤ 3t/4 + 3` (t ≡ 4 mod 8), i.e. `v₂(m - i) ≤ 
 the primary spike satisfies `e ≤ 3 i* + 1 = 6A + 4`, which leaves slack `≥ i* - 3` against
 every secondary spike (dev/kraw/scans/P3prime.md). This file assembles GC1′ from the cores:
 `core_low_full` (CoreLow), `core_high_lo_small` (j' ≤ 1, CoreHigh), `core_high_lo_big`
-(j' ≥ 2, below; the only new sorry), `core_high_hi'` (CoreHighHi).
+(j' ≥ 2, below), `core_high_hi'` (CoreHighHi).
 -/
 
 namespace KrawDev
@@ -27,6 +27,33 @@ theorem core_high_lo_big (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A
       3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
   -- With `e ≤ 6A + 4` the crude bounds `Ψ A ≤ 2A`, `Ψ B ≤ 2B`, `B ≤ Ψ B` suffice:
   -- the slack is `4Br + 3ρ + κ + ⌊3j'/2⌋ + Bj ≥ 0`.
+  have hr : 2 * A + 2 ≤ (p + 1) / 2 := le_trans hu (min_le_left _ _)
+  have hq : 2 * A + 2 ≤ (j + j' + 1) / 2 := le_trans hu (min_le_right _ _)
+  rw [Fm_high_eq A e _ hq, Fm_high_eq A e _ hr, Fm_high_eq A e j (by omega)]
+  have hside : Fm A e ((p' + 1) / 2) ≤ Fm A e j' := by
+    unfold Fm
+    rw [if_pos (by omega), if_pos hj'A]
+    unfold Mlow
+    exact Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
+  have hA := psic_le_two e A
+  have hBq := psic_le_two e (((j + j' + 1) / 2 - (2 * A + 2)) / 2)
+  have hBr := psic_le_two e (((p + 1) / 2 - (2 * A + 2)) / 2)
+  have hBj : (j - (2 * A + 2)) / 2 ≤ Psic e ((j - (2 * A + 2)) / 2) := by
+    rw [psic_formula e _ he1]
+    omega
+  omega
+
+/-- **CH2s** `core_high_lo` for `j' ≥ 2` when `A ≤ 2` (no cap on `e`, only `e ≤ 8A + 2`):
+`⌊3j'/2⌋ ≥ 3` absorbs the extra `e - (6A + 4) ≤ 2A - 2`. Needed for `hcap7`. -/
+theorem core_high_lo_big_s2 (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
+    (hA2 : A ≤ 2)
+    (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
+    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
+    (hu : 2 * A + 2 ≤ min ((p + 1) / 2) ((j + j' + 1) / 2)) (hj'A : j' ≤ 2 * A + 1)
+    (hj'2 : 2 ≤ j') :
+    (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
+        Fm A e ((p' + 1) / 2) ≤
+      3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
   have hr : 2 * A + 2 ≤ (p + 1) / 2 := le_trans hu (min_le_left _ _)
   have hq : 2 * A + 2 ≤ (j + j' + 1) / 2 := le_trans hu (min_le_right _ _)
   rw [Fm_high_eq A e _ hq, Fm_high_eq A e _ hr, Fm_high_eq A e j (by omega)]

@@ -315,10 +315,28 @@ theorem core_low_smallD_pure (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
   omega
 
+/-- **CL4s** (`s0 ≤ 2`, no cap): CL4 when the local dominant is one of the first three odd indices
+(`i = 1, 3, 5`), with only `K ≤ 8 s0 + 2`. Needed for `hcap7` (Cap only for `i ≥ 7`). Mac measured min
+slack 4 (`j < 700`). -/
+theorem core_low_smallD_pure_s2 (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 8 * s0 + 2)
+    (hs2 : s0 ≤ 2)
+    (hP3s : ∀ s, s < s0 → min (1 + padicValNat 2 (s0 - s)) K ≤ 8 * s + 2)
+    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
+    (hs0 : s0 < min ((p + 1) / 2) ((j + j' + 1) / 2) / 2)
+    (hD : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 <
+      min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1) :
+    (j + j' + 1) / 2 + 1 + K + Psic K s0 +
+        Psic K (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) +
+        Psic K (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) ≤
+      3 * p / 2 + j + (3 * p' / 2 + j') + Psic K (j / 2 - 1 - s0) +
+        ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
+          (if s = s0 then K else min (1 + padicValNat 2 (ndist s s0)) K) := by
+  sorry
+
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hjA : j ≤ 2 * A + 1)
     (hD : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 <
@@ -362,7 +380,6 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     rw [add_comm]
   have hK1 : 1 ≤ min (padicValNat 2 (A - s0) + 1) e := le_min (by omega) he1
   have hK8 : min (padicValNat 2 (A - s0) + 1) e ≤ 8 * s0 + 2 := by rw [← hmK]; exact hP3low s0 (by omega)
-  have hKc : min (padicValNat 2 (A - s0) + 1) e ≤ 6 * s0 + 4 := by rw [← hmK]; exact hcapl s0 (by omega)
   have hP3s : ∀ s, s < s0 → min (1 + padicValNat 2 (s0 - s)) (min (padicValNat 2 (A - s0) + 1) e) ≤ 8 * s + 2 := by
     intro s hs
     have h1 := (dominant_exact A s s0 (by omega) (by omega) (by omega)
@@ -383,28 +400,93 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     split_ifs with h
     · rw [h, hmK]
     · exact m_ge_dist A e s s0 (by omega) (by omega) h
-  have hcore := core_low_smallD_pure (min (padicValNat 2 (A - s0) + 1) e) s0 p j p' j' hK1 hK8 hKc hP3s hj hp hj' hp' hjj hs0 hD
+  have hcore : (j + j' + 1) / 2 + 1 + min (padicValNat 2 (A - s0) + 1) e +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) s0 +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) ≤
+      3 * p / 2 + j + (3 * p' / 2 + j') + Psic (min (padicValNat 2 (A - s0) + 1) e) (j / 2 - 1 - s0) +
+        ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
+          (if s = s0 then min (padicValNat 2 (A - s0) + 1) e else
+            min (1 + padicValNat 2 (ndist s s0)) (min (padicValNat 2 (A - s0) + 1) e)) := by
+    by_cases hs3 : 3 ≤ s0
+    · have hKc : min (padicValNat 2 (A - s0) + 1) e ≤ 6 * s0 + 4 := by
+        rw [← hmK]; exact hcapl s0 hs3 (by omega)
+      exact core_low_smallD_pure _ s0 p j p' j' hK1 hK8 hKc hP3s hj hp hj' hp' hjj hs0 hD
+    · exact core_low_smallD_pure_s2 _ s0 p j p' j' hK1 hK8 (by omega) hP3s hj hp hj' hp' hjj hs0 hD
   rw [hmK] at hup
   generalize min ((p + 1) / 2) ((j + j' + 1) / 2) = u at *
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
   omega
 
+private lemma sum_v2_succ_hj (n : ℕ) :
+    ∑ t ∈ range n, padicValNat 2 (t + 1) = padicValNat 2 n.factorial := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [sum_range_succ, ih, Nat.factorial_succ,
+      padicValNat.mul (by omega) (Nat.factorial_ne_zero _)]
+    ring
+
+private lemma psic_le_two_hj (K x : ℕ) : Psic K x ≤ 2 * x := by
+  have h1 : Psic K x ≤ ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) :=
+    sum_le_sum fun _ _ => min_le_left _ _
+  have h2 : ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) = x + padicValNat 2 x.factorial := by
+    rw [sum_add_distrib, sum_const, card_range, smul_eq_mul, mul_one, sum_v2_succ_hj]
+  have h3 := sub_one_mul_padicValNat_factorial (p := 2) x
+  have h4 := Nat.digit_sum_le 2 x
+  omega
+
+private lemma Fm_mono_hj (A e k l : ℕ) (h : k ≤ l) : Fm A e k ≤ Fm A e l := by
+  rw [← Fs_eq_Fm, ← Fs_eq_Fm]
+  unfold Fs
+  exact sum_le_sum_of_subset (range_mono h)
+
+private lemma Fm_low_le_hj (A e k : ℕ) (hk : k ≤ 2 * A + 1) : Fm A e k ≤ 2 * A := by
+  have : Fm A e k ≤ Fm A e (2 * A + 1) := Fm_mono_hj A e k _ hk
+  have h2 : Fm A e (2 * A + 1) = Psic e A := by
+    unfold Fm; rw [if_pos le_rfl, show (2 * A + 1) / 2 = A by omega, mlow_full_eq_psic]
+  have := psic_le_two_hj e A
+  omega
+
+private lemma Fm_high_hj (A e k : ℕ) (hk : 2 * A + 2 ≤ k) :
+    Fm A e k = Psic e A + e + Psic e ((k - (2 * A + 2)) / 2) := by
+  unfold Fm; rw [if_neg (by omega), mlow_full_eq_psic, ghigh_eq_psic]
+
 /-- `core_low` when `j > i*` (`u ≤ i*`): EliteDesk / next. -/
 theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1)
     (hjA : 2 * A + 1 < j) :
     (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
         Fm A e ((p' + 1) / 2) ≤
       3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
-  sorry
+  have hjF := Fm_high_hj A e j (by omega)
+  have hPA := psic_le_two_hj e A
+  have hr'j' := Fm_mono_hj A e ((p' + 1) / 2) j' (by omega)
+  have hqj : (j + j' + 1) / 2 ≤ j := by omega
+  have hrj : (p + 1) / 2 ≤ j := by omega
+  by_cases hq : (j + j' + 1) / 2 ≤ 2 * A + 1
+  · have hFq := Fm_low_le_hj A e _ hq
+    by_cases hr : (p + 1) / 2 ≤ 2 * A + 1
+    · have hFr := Fm_low_le_hj A e _ hr
+      omega
+    · have hFr := Fm_high_hj A e ((p + 1) / 2) (by omega)
+      have hm := psic_mono e (((p + 1) / 2 - (2 * A + 2)) / 2) ((j - (2 * A + 2)) / 2) (by omega)
+      omega
+  · have hFq := Fm_high_hj A e ((j + j' + 1) / 2) (by omega)
+    have hm := psic_mono e (((j + j' + 1) / 2 - (2 * A + 2)) / 2) ((j - (2 * A + 2)) / 2) (by omega)
+    have hr : (p + 1) / 2 ≤ 2 * A + 1 := by
+      have := min_le_iff.mp hu
+      omega
+    have hFr := Fm_low_le_hj A e _ hr
+    omega
 
 /-- The rest of `core_low`: `D < o - 1` (CL4) or `j > i*`. -/
 theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1)
     (hrest : ¬ (j ≤ 2 * A + 1 ∧ min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 ≤
@@ -419,7 +501,7 @@ theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 
 /-- `core_low` from CL3 and `core_low_rest` (same statement as `core_low` in Coupled.lean). -/
 theorem core_low_full (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1) :
     (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
