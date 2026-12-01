@@ -1,0 +1,14 @@
+Even m: model identity, spike-visible tau windows, minimal cap (Sonnet). Scripts: tau_vis.py (+tau_vis_out.txt), e1dbl.py (threshold search inline).
+1. F_even(k) = sum_{i<k} v2(m-i) = Mlow m' e ceil(k/2) = Fm m' e (k+1) (A = m' = m/2, e >= in-window max of 1+v2(m'-s)):
+   verified for all k <= m at every even m <= 3000, and k <= 400 at every even m in (3000, 10^4]: 0 mismatches.
+2. Spike-visible windows (m = i* + 3*2^e, e = 3i*+1, i* = 8 (e=25, also 22), 16 (e=49)), shapes = a single blocks (kA) + b single blocks (kB),
+   kA in {0,1,2,3}, kB in {2,3,4,5,6,8,12}, all h/g splits, up to 2i*+6 blocks (22 resp. 38), exact tau from supports of C(c,kA)^x C(c,kB)^y,
+   min over spike-visible windows (some index among j, j', q, r, r' above i*): LHS_tau = 8 (i*=8, e=25), 11 (i*=8, e=22), 16 (i*=16, e=49).
+   Never below 8.  (The minimum is attained with all blocks on one side: Ecol = i*.)
+3. Minimal cap.  Double-spike closed form (primary dominant at even i* = 2A, secondary spike at even 2ss, ss <= 4, V <= weight cap of 2ss):
+   largest primary e with E1 >= 1 is e_max = cap_w(2A) - delta, cap_w(2A) = 8A - 1 + v2(A):
+     delta = 0 for every family with A < 8 (no cap needed: A in 1..7), first positive delta = 1 at A = 8 (ss=4, V=3: e_max = 65 vs cap_w = 66);
+     delta = 1..4 (ss=2, V=13..16), 1..6 (ss=3, V=18..23), 1..13 (ss=4, V=21..33): delta ~ 0.4*V - O(1).
+   So: the cap is only needed when A >= 8 (i* >= 16, t >= 64), and only within delta <= 0.4*log2(A) + 1 of the weight cap.
+   Simple valid forms: e <= 6A + c holds for all tested families iff c <= 17 (min of e_max - 6A is 17 at A = 8); e <= 7A holds always (e_max - 7A >= 9).
+   The secondary spike never needs a cap (tested at its weight cap for ss <= 4).
