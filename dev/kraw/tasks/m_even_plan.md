@@ -64,3 +64,23 @@ shifted arguments (j+1, r+1, q+1, …), then redo core_low-style casework. CL4-t
 (t ≥ 32 ⇔ even i ≥ 8 ⇔ s ≥ 4), and τ + Σ(g−2) are extra slack terms.
 Next: paper casework for (A′) (EliteDesk), then Lean split into Sonnet tasks: (B′) combinatorics [new file
 ColumnExact.lean], (A′) arithmetic [EvenMargin.lean], assembly [EvenFamily.lean], reduction R1.H1.R1.H2.R1.
+
+## Lean design (EliteDesk 22:40Z), after tau_variants (fc1ad0a168)
+Target inequality (A′): E_col + Σ_rows min(g(k_r) − 2, 2) + τ_crude(K) ≥ 1, with τ_crude(K) = min_{1≤t≤K} v2 C(2m,t+1),
+K = total label sum (both sides). Pieces:
+1. **RowGain** (easy): v2 Rn(4m, 2i, k) ≥ v2 C(4m−1, 2i) + g(k), g(k) = k + [k odd] − v2 C(4m−1, k)
+   (C(μ,2i)C(2i,k) = C(μ,k)C(μ−k,2i−k), plus V1b for k odd). For even m: v2 C(4m−1, k) = v2 C(m−1, ⌊k/4⌋).
+2. **DS (distinct sums)**: let 𝒫_K = {Σ_{1≤t≤K} α_t C(c,t) : α ∈ ℤ}. Closed under products (degrees add:
+   C(c,k)C(c,l) = Σ_s C(s,k)C(k,s−l)C(c,s), s ∈ [max(k,l), k+l]). Σ_{c<2m} C(c,t) = C(2m, t+1). Claim: for
+   f_1..f_t (t ≥ 1) with f_b ∈ 𝒫_{K_b}, Σ K_b ≤ K, 2^{τ_crude(K)} | Σ_{c : Fin t ↪ Fin (2m)} ∏ f_b(c_b).
+   Proof by induction on t: Σ_{c_t ∉ {c_1..c_{t−1}}} f_t(c_t) = Σ_c f_t(c) − Σ_{b<t} f_t(c_b); the first factor is
+   ≡ 0 mod 2^τ, and each subtracted term merges f_t into f_b (f_b·f_t ∈ 𝒫_{K_b+K_t}), giving t−1 functions, so IH applies.
+3. **Shapes**: for fixed (h, g) and (j, j′), Σ_{ψ ∈ Adm h, φ ∈ Adm g, disjoint, |img ψ| = j, |img φ| = j′} wt h ψ · wt g φ
+   = Σ_{block partitions P of supp h, Q of supp g, blocks of size 1–2, |P| = j, |Q| = j′}
+     Σ_{injective blocks → columns} ∏_b ∏_{r∈b} C(c_b, label r).
+   With DS: 2^{τ_crude(K)} divides it (j + j′ ≥ 1, i.e. some label is nonzero).
+4. **ColBoundEven**: col_bound_gen with the extra 2^τ (dvd_sum regrouped by (j, j′) before splitting) and RowGain
+   bonuses; arithmetic (A′) closes it.
+5. **(A′) arithmetic**: E_col via the shifted low model (F_even(k) = Fm m′ e (k+1)) + Cap3 (e ≤ 6A + 1 for A ≥ 8 in
+   the model; n-form: v2(n − t) ≤ 3t/4 + c for t ≡ 0 mod 8, t ≥ 32, c to fix) + the τ and row bonuses.
+Order: DS (Sonnet, self-contained) ‖ RowGain (Sonnet) ‖ (A′) paper (me); then Shapes, ColBoundEven, assembly.
