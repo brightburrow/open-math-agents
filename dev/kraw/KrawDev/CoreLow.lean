@@ -336,7 +336,7 @@ theorem core_low_smallD_pure_s2 (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K �
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hjA : j ≤ 2 * A + 1)
     (hD : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 <
@@ -380,7 +380,6 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     rw [add_comm]
   have hK1 : 1 ≤ min (padicValNat 2 (A - s0) + 1) e := le_min (by omega) he1
   have hK8 : min (padicValNat 2 (A - s0) + 1) e ≤ 8 * s0 + 2 := by rw [← hmK]; exact hP3low s0 (by omega)
-  have hKc : min (padicValNat 2 (A - s0) + 1) e ≤ 6 * s0 + 4 := by rw [← hmK]; exact hcapl s0 (by omega)
   have hP3s : ∀ s, s < s0 → min (1 + padicValNat 2 (s0 - s)) (min (padicValNat 2 (A - s0) + 1) e) ≤ 8 * s + 2 := by
     intro s hs
     have h1 := (dominant_exact A s s0 (by omega) (by omega) (by omega)
@@ -401,7 +400,19 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     split_ifs with h
     · rw [h, hmK]
     · exact m_ge_dist A e s s0 (by omega) (by omega) h
-  have hcore := core_low_smallD_pure (min (padicValNat 2 (A - s0) + 1) e) s0 p j p' j' hK1 hK8 hKc hP3s hj hp hj' hp' hjj hs0 hD
+  have hcore : (j + j' + 1) / 2 + 1 + min (padicValNat 2 (A - s0) + 1) e +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) s0 +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) ≤
+      3 * p / 2 + j + (3 * p' / 2 + j') + Psic (min (padicValNat 2 (A - s0) + 1) e) (j / 2 - 1 - s0) +
+        ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
+          (if s = s0 then min (padicValNat 2 (A - s0) + 1) e else
+            min (1 + padicValNat 2 (ndist s s0)) (min (padicValNat 2 (A - s0) + 1) e)) := by
+    by_cases hs3 : 3 ≤ s0
+    · have hKc : min (padicValNat 2 (A - s0) + 1) e ≤ 6 * s0 + 4 := by
+        rw [← hmK]; exact hcapl s0 hs3 (by omega)
+      exact core_low_smallD_pure _ s0 p j p' j' hK1 hK8 hKc hP3s hj hp hj' hp' hjj hs0 hD
+    · exact core_low_smallD_pure_s2 _ s0 p j p' j' hK1 hK8 (by omega) hP3s hj hp hj' hp' hjj hs0 hD
   rw [hmK] at hup
   generalize min ((p + 1) / 2) ((j + j' + 1) / 2) = u at *
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
@@ -444,7 +455,7 @@ private lemma Fm_high_hj (A e k : ℕ) (hk : 2 * A + 2 ≤ k) :
 /-- `core_low` when `j > i*` (`u ≤ i*`): EliteDesk / next. -/
 theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1)
     (hjA : 2 * A + 1 < j) :
@@ -475,7 +486,7 @@ theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A +
 /-- The rest of `core_low`: `D < o - 1` (CL4) or `j > i*`. -/
 theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1)
     (hrest : ¬ (j ≤ 2 * A + 1 ∧ min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 ≤
@@ -490,7 +501,7 @@ theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 
 /-- `core_low` from CL3 and `core_low_rest` (same statement as `core_low` in Coupled.lean). -/
 theorem core_low_full (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1) :
     (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
