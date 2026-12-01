@@ -103,7 +103,7 @@ private lemma sum_range_odd (g : ℕ → ℕ) (hg : ∀ i, i % 2 = 0 → g i = 0
     · rw [show (u + 1) / 2 = u / 2 + 1 by omega, sum_range_succ,
         show 2 * (u / 2) + 1 = u by omega]
 
-private lemma aseq_low (A e s : ℕ) (hs : s < A) :
+theorem aseq_low (A e s : ℕ) (hs : s < A) :
     aseq A e (2 * s + 1) = min (1 + padicValNat 2 (A - s)) e := by
   unfold aseq
   rw [if_neg (by omega), if_pos (by omega)]

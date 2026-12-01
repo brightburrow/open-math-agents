@@ -126,7 +126,8 @@ theorem prod_Rn_dvd_gen (m : ℕ) (hw : Weights m) (h : Fin (2 * m) → ℕ) :
     exact Rn_dvd_gen m hw i.val (h i) i.isLt (Nat.one_le_iff_ne_zero.mpr hi)
 
 /-- **GF3** (as K): from C1, C2, G1, G2, GM1, GM2. -/
-theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m) (h g : Fin (2 * m) → ℕ)
+theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
+    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (h g : Fin (2 * m) → ℕ)
     (hne : (supp h).Nonempty ∨ (supp g).Nonempty) :
     (2 : ℤ) ^ (2 * padicValNat 2 ((2 * m).factorial) + s2 m + 1) ∣
       (2 : ℤ) ^ (2 * (supp h).card + 2 * (supp g).card) *
@@ -191,7 +192,7 @@ theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m) (h g : Fin (2 
     rcases hne with hne | hne
     · have := card_pos.mpr hne; omega
     · have := card_pos.mpr hne; omega
-  have hGM := margin_gen m hm (p3_of_weights m hm hw) p j p' j' hjp hpj hjp' hpj' hjm hjm' hpos
+  have hGM := margin_gen m hm (p3_of_weights m hm hw) hcap p j p' j' hjp hpj hjp' hpj' hjm hjm' hpos
   obtain ⟨k1, hk1⟩ := two_pow_val_dvd_gen (2 * m - p).factorial
   obtain ⟨k2, hk2⟩ := two_pow_val_dvd_gen (2 * m - p').factorial
   obtain ⟨k3, hk3⟩ := two_pow_val_dvd_gen ((2 * m - j - j').choose (m - j))
@@ -218,7 +219,8 @@ theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m) (h g : Fin (2 
   exact Dvd.dvd.mul_right (pow_dvd_pow 2 hle) _
 
 /-- **GF4** The general theorem (assembly as in `Main.permanent_ne_zero_family`). -/
-theorem permanent_ne_zero_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m) :
+theorem permanent_ne_zero_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
+    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) :
     (OMA.S_oeis_a397445.krawtchouk (4 * m)).permanent ≠ 0 := by
   have hm1 : 1 ≤ m := by omega
   obtain ⟨f, hper, hf⟩ := OMA.R_oeis_a397445_R1_H1_R1.paired_blocks_cert m
@@ -266,7 +268,7 @@ theorem permanent_ne_zero_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m) :
         exact ⟨i, by simp [supp, hz] at hi ⊢; exact fun h0 => hi (Fin.ext h0)⟩
     obtain ⟨u, hu⟩ := prod_Rn_dvd_gen m hw (fun i => (h i).val)
     obtain ⟨v, hv⟩ := prod_Rn_dvd_gen m hw (fun i => (g i).val)
-    obtain ⟨w, hw3⟩ := col_bound_gen m hm hw (fun i => (h i).val) (fun i => (g i).val) hne
+    obtain ⟨w, hw3⟩ := col_bound_gen m hm hw hcap (fun i => (h i).val) (fun i => (g i).val) hne
     refine ⟨u * v * w, ?_⟩
     have e1 : A h = 2 ^ (vC + 2 * (supp fun i => (h i).val).card) * u := hu
     have e2 : A g = 2 ^ (vC + 2 * (supp fun i => (g i).val).card) * v := hv
