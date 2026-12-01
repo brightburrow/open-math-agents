@@ -1,0 +1,11 @@
+margin_even_core exploration (Sonnet; scans/explore_even.py).  Etot = E_col + sum(g-2) + tau(K) = E1 + Q, E1 = E_col + a, Q = sum(g-2) + tau(K) - a.
+!! margin_even_core AS STATED (tauC crude = min_{1<=t<=K} v2 C(2m,t+1)) IS FALSE: m = 130 (a = 1, weight-OK, g(8) = 2), h = one row with label 8, g = 0, j = 1, j' = 0:
+   LHS = 3 + F(1) + 0 + 2 = 6, RHS = 1 + 1 + F(1) + G(=gK 8 = 2) + tau(=tauC 260 8 = 0, since v2 C(260,4) = 0) = 5.  Also m = 386, 642, ... (m = 130 mod 256, 12 failures <= 3000; single row label 8).
+   Fix that passes every scan: tau over [lo, K] with lo = min label (support of the product basis has t >= max label of any block >= lo); then tau(8) = v2 C(260,9) = 7.
+C1  E1 = E_col + a >= 1: min 1 (trivial corner p'=1 or p=1,j=1; both-sided and one-sided), all weight-OK even m <= 3000 (p+p' <= 8) and the scan set (<= 6 rows); cap-max spikes: earlier tau_check/tau_vis.
+C2  per row with its own tau1(k) = v2 C(2m,k+1): g(k) - 2 + tau1(k) - a >= 0 (min 0 at k=1) for all weight-OK even m <= 3000, k <= 40.  Single-row Etot (E1(1,1)=1) with tau1(k): no failure.
+C2' with tauC(2m,k) (crude at own label): FAILS, -1 at m = 130 mod 256, k = 8.
+C3  tau(K) vs min_r tau1(k_r): gap (min - tau(K)) up to 3 (a=1), 4 (a=2,3), 5 (a >= 4), e.g. labels (2,10,10,10) at a >= 4.  tau(K) vs tau(kmax): gap up to 1 (a=1), 2 (a=2,3), 3 (a>=4), e.g. (1,6,6,6,6,6).  So tau(K) is NOT governed by the rows' own labels.
+C4  the substitution Etot >= E1 + sum(g-2) + tau1(k_r*) - a (r* = argmin_r [g-2+tau1-a]) fails by exactly the C3 gap (3..5).
+Q = sum(g-2) + tau(K) - a: min -1 (a=1), -2 (a>=2) for <= 6 rows, labels <= 10; uniform multisets grow like -log2(n): -4 at n = 16.  E1 min by #rows n = 1,2,3,4,6,8,12,16: 1,3,5,6,9,12,19,24 (a >= 4).
+  So a provable chain: n = 1: C2 (with tau1 or the [lo,K] tau); n >= 2: E1 >= 3 plus Q >= -2 - O(log2 n) against E1 growing ~ 1.5 n.
