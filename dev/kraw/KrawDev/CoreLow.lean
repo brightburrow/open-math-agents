@@ -315,6 +315,24 @@ theorem core_low_smallD_pure (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
   omega
 
+/-- **CL4s** (`s0 ≤ 2`, no cap): CL4 when the local dominant is one of the first three odd indices
+(`i = 1, 3, 5`), with only `K ≤ 8 s0 + 2`. Needed for `hcap7` (Cap only for `i ≥ 7`). Mac measured min
+slack 4 (`j < 700`). -/
+theorem core_low_smallD_pure_s2 (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 8 * s0 + 2)
+    (hs2 : s0 ≤ 2)
+    (hP3s : ∀ s, s < s0 → min (1 + padicValNat 2 (s0 - s)) K ≤ 8 * s + 2)
+    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
+    (hs0 : s0 < min ((p + 1) / 2) ((j + j' + 1) / 2) / 2)
+    (hD : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 <
+      min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1) :
+    (j + j' + 1) / 2 + 1 + K + Psic K s0 +
+        Psic K (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) +
+        Psic K (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) ≤
+      3 * p / 2 + j + (3 * p' / 2 + j') + Psic K (j / 2 - 1 - s0) +
+        ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
+          (if s = s0 then K else min (1 + padicValNat 2 (ndist s s0)) K) := by
+  sorry
+
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
