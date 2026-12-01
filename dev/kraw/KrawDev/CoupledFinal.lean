@@ -71,8 +71,8 @@ theorem core_high_lo_big_s2 (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 
   omega
 
 /-- **GC1′** -/
-theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (he' : e ≤ 6 * A + 4)
-    (hP3 : ∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) (hcapA : ∀ i, 1 ≤ i → aseq A e i ≤ 3 * i + 1)
+theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (he' : e ≤ 6 * A + 4 ∨ A ≤ 2)
+    (hP3 : ∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) (hcapA : ∀ i, 7 ≤ i → aseq A e i ≤ 3 * i + 1)
     (p j p' j' : ℕ) (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j')
     (hne : 0 < p + p') :
     (j + j' + 1) / 2 + Fs A e ((j + j' + 1) / 2) + 1 + Fs A e ((p + 1) / 2) +
@@ -87,8 +87,8 @@ theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (h
     have := hP3 (2 * s + 1) (by omega)
     rw [aseq_low A e s hs] at this
     omega
-  have hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4 := by
-    intro s hs
+  have hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4 := by
+    intro s hs3 hs
     have := hcapA (2 * s + 1) (by omega)
     rw [aseq_low A e s hs] at this
     omega
@@ -98,8 +98,11 @@ theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (h
   · by_cases hj'A : j' ≤ 2 * A + 1
     · by_cases hj'1 : j' ≤ 1
       · exact core_high_lo_small A e p j p' j' he hj hp hj' hp' hjj (by omega) hj'1
-      · exact core_high_lo_big A e p j p' j' he1 he he' hP3low hj hp hj' hp' hjj (by omega)
-          hj'A (by omega)
+      · rcases he' with he' | hA2
+        · exact core_high_lo_big A e p j p' j' he1 he he' hP3low hj hp hj' hp' hjj (by omega)
+            hj'A (by omega)
+        · exact core_high_lo_big_s2 A e p j p' j' he1 he hA2 hP3low hj hp hj' hp' hjj (by omega)
+            hj'A (by omega)
     · exact core_high_hi' A e p j p' j' he1 he hj hp hj' hp' hjj (by omega) (by omega)
 
 end KrawDev

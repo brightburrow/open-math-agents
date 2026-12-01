@@ -127,7 +127,7 @@ theorem prod_Rn_dvd_gen (m : ℕ) (hw : Weights m) (h : Fin (2 * m) → ℕ) :
 
 /-- **GF3** (as K): from C1, C2, G1, G2, GM1, GM2. -/
 theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
-    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (h g : Fin (2 * m) → ℕ)
+    (hcap : ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (h g : Fin (2 * m) → ℕ)
     (hne : (supp h).Nonempty ∨ (supp g).Nonempty) :
     (2 : ℤ) ^ (2 * padicValNat 2 ((2 * m).factorial) + s2 m + 1) ∣
       (2 : ℤ) ^ (2 * (supp h).card + 2 * (supp g).card) *
@@ -220,7 +220,7 @@ theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
 
 /-- **GF4** The general theorem (assembly as in `Main.permanent_ne_zero_family`). -/
 theorem permanent_ne_zero_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
-    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) :
+    (hcap : ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) :
     (OMA.S_oeis_a397445.krawtchouk (4 * m)).permanent ≠ 0 := by
   have hm1 : 1 ≤ m := by omega
   obtain ⟨f, hper, hf⟩ := OMA.R_oeis_a397445_R1_H1_R1.paired_blocks_cert m
