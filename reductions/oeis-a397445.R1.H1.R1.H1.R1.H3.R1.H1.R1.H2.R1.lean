@@ -38,3 +38,5 @@ theorem main : H1 → H2 → OMA.R_oeis_a397445_R1_H1_R1_H1_R1_H3_R1_H1_R1.H2 :=
   by_cases hc : ∀ t : ℕ, t % 8 = 4 → 28 ≤ t → t < n → padicValNat 2 (n - t) ≤ 3 * t / 4 + 3
   · exact h1 n h8 h32 hp hw hnc hc
   · exact h2 n h8 h32 hp hw hc
+
+end OMA.R_oeis_a397445_R1_H1_R1_H1_R1_H3_R1_H1_R1_H2_R1

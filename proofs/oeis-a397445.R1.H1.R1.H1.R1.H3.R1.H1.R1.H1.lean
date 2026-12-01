@@ -1002,10 +1002,69 @@ theorem core_low_smallD_pure (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
   omega
 
+/-- **CL4s** (`s0 ≤ 2`, no cap): CL4 when the local dominant is one of the first three odd indices
+(`i = 1, 3, 5`), with only `K ≤ 8 s0 + 2`. Needed for `hcap7` (Cap only for `i ≥ 7`). Mac measured min
+slack 4 (`j < 700`). -/
+theorem core_low_smallD_pure_s2 (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 8 * s0 + 2)
+    (hs2 : s0 ≤ 2)
+    (hP3s : ∀ s, s < s0 → min (1 + padicValNat 2 (s0 - s)) K ≤ 8 * s + 2)
+    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
+    (hs0 : s0 < min ((p + 1) / 2) ((j + j' + 1) / 2) / 2)
+    (hD : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 <
+      min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1) :
+    (j + j' + 1) / 2 + 1 + K + Psic K s0 +
+        Psic K (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) +
+        Psic K (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) ≤
+      3 * p / 2 + j + (3 * p' / 2 + j') + Psic K (j / 2 - 1 - s0) +
+        ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
+          (if s = s0 then K else min (1 + padicValNat 2 (ndist s s0)) K) := by
+  by_cases h6 : K ≤ 6 * s0 + 4
+  · exact core_low_smallD_pure K s0 p j p' j' hK1 hK h6 hP3s hj hp hj' hp' hjj hs0 hD
+  · -- only `s0 = 2`, `K ∈ {17, 18}` is left
+    have hs : s0 = 2 := by omega
+    subst hs
+    have hqj : (j + j' + 1) / 2 ≤ j := by omega
+    have hrj : (p + 1) / 2 ≤ j := by omega
+    have hwj : max ((p + 1) / 2) ((j + j' + 1) / 2) ≤ j := max_le hrj hqj
+    have hur := min_le_left ((p + 1) / 2) ((j + j' + 1) / 2)
+    have huq := min_le_right ((p + 1) / 2) ((j + j' + 1) / 2)
+    have hqw := le_max_right ((p + 1) / 2) ((j + j' + 1) / 2)
+    have hrw := le_max_left ((p + 1) / 2) ((j + j' + 1) / 2)
+    have huw := min_le_max (a := (p + 1) / 2) (b := (j + j' + 1) / 2)
+    -- `Ψc_K 2 = min 1 K + min 2 K ≤ 3`
+    have hA : Psic K 2 ≤ 3 := by
+      have h1 : padicValNat 2 1 = 0 := padicValNat_one_right 2
+      have h2 : padicValNat 2 2 = 1 := padicValNat.self (by norm_num)
+      unfold Psic
+      rw [sum_range_succ, sum_range_one]
+      simp only [zero_add, show (1 : ℕ) + 1 = 2 by rfl, h1, h2]
+      have := min_le_left (1 + 0) K
+      have := min_le_left (1 + 1) K
+      omega
+    have hB := psic_le_two_cl K (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - 2)
+    -- the block: `Ψc (j''-3) ≥ Ψc (w'-3) + (j'' - w')`
+    have hsup := psic_superadd K (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - 2)
+      (j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2) hK1
+    rw [show max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - 2 +
+        (j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2) = j / 2 - 1 - 2 by omega] at hsup
+    have hDx : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 ≤
+        Psic K (j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2) := by
+      rw [psic_formula K _ hK1]
+      omega
+    rcases le_total ((p + 1) / 2) ((j + j' + 1) / 2) with h | h
+    · rw [min_eq_left h, max_eq_right h] at *
+      generalize hR : (p + 1) / 2 = R at *
+      generalize hQ : (j + j' + 1) / 2 = Q at *
+      omega
+    · rw [min_eq_right h, max_eq_left h] at *
+      generalize hR : (p + 1) / 2 = R at *
+      generalize hQ : (j + j' + 1) / 2 = Q at *
+      omega
+
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hjA : j ≤ 2 * A + 1)
     (hD : j / 2 - max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 <
@@ -1049,7 +1108,6 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     rw [add_comm]
   have hK1 : 1 ≤ min (padicValNat 2 (A - s0) + 1) e := le_min (by omega) he1
   have hK8 : min (padicValNat 2 (A - s0) + 1) e ≤ 8 * s0 + 2 := by rw [← hmK]; exact hP3low s0 (by omega)
-  have hKc : min (padicValNat 2 (A - s0) + 1) e ≤ 6 * s0 + 4 := by rw [← hmK]; exact hcapl s0 (by omega)
   have hP3s : ∀ s, s < s0 → min (1 + padicValNat 2 (s0 - s)) (min (padicValNat 2 (A - s0) + 1) e) ≤ 8 * s + 2 := by
     intro s hs
     have h1 := (dominant_exact A s s0 (by omega) (by omega) (by omega)
@@ -1070,7 +1128,19 @@ theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
     split_ifs with h
     · rw [h, hmK]
     · exact m_ge_dist A e s s0 (by omega) (by omega) h
-  have hcore := core_low_smallD_pure (min (padicValNat 2 (A - s0) + 1) e) s0 p j p' j' hK1 hK8 hKc hP3s hj hp hj' hp' hjj hs0 hD
+  have hcore : (j + j' + 1) / 2 + 1 + min (padicValNat 2 (A - s0) + 1) e +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) s0 +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) (min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) +
+        Psic (min (padicValNat 2 (A - s0) + 1) e) (max ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 - s0) ≤
+      3 * p / 2 + j + (3 * p' / 2 + j') + Psic (min (padicValNat 2 (A - s0) + 1) e) (j / 2 - 1 - s0) +
+        ∑ s ∈ Ico ((p' + 1) / 2 / 2) (j' / 2),
+          (if s = s0 then min (padicValNat 2 (A - s0) + 1) e else
+            min (1 + padicValNat 2 (ndist s s0)) (min (padicValNat 2 (A - s0) + 1) e)) := by
+    by_cases hs3 : 3 ≤ s0
+    · have hKc : min (padicValNat 2 (A - s0) + 1) e ≤ 6 * s0 + 4 := by
+        rw [← hmK]; exact hcapl s0 hs3 (by omega)
+      exact core_low_smallD_pure _ s0 p j p' j' hK1 hK8 hKc hP3s hj hp hj' hp' hjj hs0 hD
+    · exact core_low_smallD_pure_s2 _ s0 p j p' j' hK1 hK8 (by omega) hP3s hj hp hj' hp' hjj hs0 hD
   rw [hmK] at hup
   generalize min ((p + 1) / 2) ((j + j' + 1) / 2) = u at *
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
@@ -1113,7 +1183,7 @@ private lemma Fm_high_hj (A e k : ℕ) (hk : 2 * A + 2 ≤ k) :
 /-- `core_low` when `j > i*` (`u ≤ i*`): EliteDesk / next. -/
 theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1)
     (hjA : 2 * A + 1 < j) :
@@ -1144,7 +1214,7 @@ theorem core_low_highj (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A +
 /-- The rest of `core_low`: `D < o - 1` (CL4) or `j > i*`. -/
 theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1)
     (hrest : ¬ (j ≤ 2 * A + 1 ∧ min ((p + 1) / 2) ((j + j' + 1) / 2) / 2 - 1 ≤
@@ -1159,7 +1229,7 @@ theorem core_low_rest (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 
 /-- `core_low` from CL3 and `core_low_rest` (same statement as `core_low` in Coupled.lean). -/
 theorem core_low_full (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
     (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
+    (hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4)
     (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
     (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1) :
     (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
@@ -1316,9 +1386,36 @@ theorem core_high_lo_big (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A
     omega
   omega
 
+/-- **CH2s** `core_high_lo` for `j' ≥ 2` when `A ≤ 2` (no cap on `e`, only `e ≤ 8A + 2`):
+`⌊3j'/2⌋ ≥ 3` absorbs the extra `e - (6A + 4) ≤ 2A - 2`. Needed for `hcap7`. -/
+theorem core_high_lo_big_s2 (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
+    (hA2 : A ≤ 2)
+    (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
+    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
+    (hu : 2 * A + 2 ≤ min ((p + 1) / 2) ((j + j' + 1) / 2)) (hj'A : j' ≤ 2 * A + 1)
+    (hj'2 : 2 ≤ j') :
+    (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
+        Fm A e ((p' + 1) / 2) ≤
+      3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
+  have hr : 2 * A + 2 ≤ (p + 1) / 2 := le_trans hu (min_le_left _ _)
+  have hq : 2 * A + 2 ≤ (j + j' + 1) / 2 := le_trans hu (min_le_right _ _)
+  rw [Fm_high_eq A e _ hq, Fm_high_eq A e _ hr, Fm_high_eq A e j (by omega)]
+  have hside : Fm A e ((p' + 1) / 2) ≤ Fm A e j' := by
+    unfold Fm
+    rw [if_pos (by omega), if_pos hj'A]
+    unfold Mlow
+    exact Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
+  have hA := psic_le_two e A
+  have hBq := psic_le_two e (((j + j' + 1) / 2 - (2 * A + 2)) / 2)
+  have hBr := psic_le_two e (((p + 1) / 2 - (2 * A + 2)) / 2)
+  have hBj : (j - (2 * A + 2)) / 2 ≤ Psic e ((j - (2 * A + 2)) / 2) := by
+    rw [psic_formula e _ he1]
+    omega
+  omega
+
 /-- **GC1′** -/
-theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (he' : e ≤ 6 * A + 4)
-    (hP3 : ∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) (hcapA : ∀ i, 1 ≤ i → aseq A e i ≤ 3 * i + 1)
+theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (he' : e ≤ 6 * A + 4 ∨ A ≤ 2)
+    (hP3 : ∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) (hcapA : ∀ i, 7 ≤ i → aseq A e i ≤ 3 * i + 1)
     (p j p' j' : ℕ) (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j')
     (hne : 0 < p + p') :
     (j + j' + 1) / 2 + Fs A e ((j + j' + 1) / 2) + 1 + Fs A e ((p + 1) / 2) +
@@ -1333,8 +1430,8 @@ theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (h
     have := hP3 (2 * s + 1) (by omega)
     rw [aseq_low A e s hs] at this
     omega
-  have hcapl : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4 := by
-    intro s hs
+  have hcapl : ∀ s, 3 ≤ s → s < A → min (1 + padicValNat 2 (A - s)) e ≤ 6 * s + 4 := by
+    intro s hs3 hs
     have := hcapA (2 * s + 1) (by omega)
     rw [aseq_low A e s hs] at this
     omega
@@ -1344,8 +1441,11 @@ theorem coupled_margin_cap (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (h
   · by_cases hj'A : j' ≤ 2 * A + 1
     · by_cases hj'1 : j' ≤ 1
       · exact core_high_lo_small A e p j p' j' he hj hp hj' hp' hjj (by omega) hj'1
-      · exact core_high_lo_big A e p j p' j' he1 he he' hP3low hj hp hj' hp' hjj (by omega)
-          hj'A (by omega)
+      · rcases he' with he' | hA2
+        · exact core_high_lo_big A e p j p' j' he1 he he' hP3low hj hp hj' hp' hjj (by omega)
+            hj'A (by omega)
+        · exact core_high_lo_big_s2 A e p j p' j' he1 he hA2 hP3low hj hp hj' hp' hjj (by omega)
+            hj'A (by omega)
     · exact core_high_hi' A e p j p' j' he1 he hj hp hj' hp' hjj (by omega) (by omega)
 
 end KrawDev
@@ -1367,19 +1467,19 @@ namespace KrawDev
 `aseq A e` satisfying the hypotheses of GC1. -/
 theorem window_model (m : ℕ) (hm : m % 2 = 1)
     (hP3 : ∀ i, 1 ≤ i → i < m → padicValNat 2 (m - i) ≤ 4 * i - 2)
-    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (K : ℕ) (hK : K ≤ m) :
-    ∃ A e, 1 ≤ e ∧ e ≤ 8 * A + 2 ∧ e ≤ 6 * A + 4 ∧ (∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) ∧
-      (∀ i, 1 ≤ i → aseq A e i ≤ 3 * i + 1) ∧
+    (hcap : ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (K : ℕ) (hK : K ≤ m) :
+    ∃ A e, 1 ≤ e ∧ e ≤ 8 * A + 2 ∧ (e ≤ 6 * A + 4 ∨ A ≤ 2) ∧ (∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) ∧
+      (∀ i, 7 ≤ i → aseq A e i ≤ 3 * i + 1) ∧
       ∀ k ≤ K, padicValNat 2 (m.descFactorial k) = Fs A e k := by
   -- it suffices to match the sequences on the window
-  suffices hseq : ∃ A e, 1 ≤ e ∧ e ≤ 8 * A + 2 ∧ e ≤ 6 * A + 4 ∧ (∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) ∧
-      (∀ i, 1 ≤ i → aseq A e i ≤ 3 * i + 1) ∧ ∀ i < K, padicValNat 2 (m - i) = aseq A e i by
+  suffices hseq : ∃ A e, 1 ≤ e ∧ e ≤ 8 * A + 2 ∧ (e ≤ 6 * A + 4 ∨ A ≤ 2) ∧ (∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2) ∧
+      (∀ i, 7 ≤ i → aseq A e i ≤ 3 * i + 1) ∧ ∀ i < K, padicValNat 2 (m - i) = aseq A e i by
     obtain ⟨A, e, h1, h2, h2', h3, h3', h4⟩ := hseq
     refine ⟨A, e, h1, h2, h2', h3, h3', fun k hk => ?_⟩
     rw [descFactorial_padicVal_sum m k (by omega), Fs]
     exact Finset.sum_congr rfl fun i hi => h4 i (by simp at hi; omega)
   by_cases hK2 : K ≤ 1
-  · refine ⟨0, 1, le_refl _, by norm_num, by norm_num, ?_, ?_, ?_⟩
+  · refine ⟨0, 1, le_refl _, by norm_num, Or.inr (by norm_num), ?_, ?_, ?_⟩
     · intro i hi
       unfold aseq
       split_ifs with h1 h2
@@ -1425,11 +1525,11 @@ theorem window_model (m : ℕ) (hm : m % 2 = 1)
         rw [hd, ← he]
         simp only [ndist, ← hA]
       · exact padicVal_even_index m i hm (by omega) (by omega)
-    have he6 : e ≤ 6 * A + 4 := by
-      by_cases hA : A = 0
-      · omega
+    have he6 : e ≤ 6 * A + 4 ∨ A ≤ 2 := by
+      by_cases hA : A ≤ 2
+      · exact Or.inr hA
       · have := hcap is (by omega) (by omega) (by omega)
-        omega
+        left; omega
     refine ⟨A, e, he1, he8, he6, ?_, ?_, hmatch⟩
     · intro i hi
       by_cases hiK : i < K
@@ -1447,11 +1547,7 @@ theorem window_model (m : ℕ) (hm : m % 2 = 1)
         by_cases hi2 : i % 2 = 0
         · rw [padicVal_even_index m i hm hi2 (by omega)]
           omega
-        · by_cases hi1 : i = 1
-          · subst hi1
-            have := hP3 1 le_rfl (by omega)
-            omega
-          · exact hcap i (by omega) (by omega) (by omega)
+        · exact hcap i hi (by omega) (by omega)
       · unfold aseq
         split_ifs with h1 h2
         · omega
@@ -1463,7 +1559,7 @@ set_option maxHeartbeats 1000000 in
 /-- **GM1** (from GC1 via `window_model`). -/
 theorem margin_gen (m : ℕ) (hm : m % 2 = 1)
     (hP3 : ∀ i, 1 ≤ i → i < m → padicValNat 2 (m - i) ≤ 4 * i - 2)
-    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
+    (hcap : ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
     (p j p' j' : ℕ) (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j')
     (hjm : j ≤ m) (hjm' : j' ≤ m) (hne : 0 < p + p') :
     (j + j' + 1) / 2 + padicValNat 2 (m.descFactorial ((j + j' + 1) / 2)) + 1 +
@@ -2125,7 +2221,7 @@ theorem prod_Rn_dvd_gen (m : ℕ) (hw : Weights m) (h : Fin (2 * m) → ℕ) :
 
 /-- **GF3** (as K): from C1, C2, G1, G2, GM1, GM2. -/
 theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
-    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (h g : Fin (2 * m) → ℕ)
+    (hcap : ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) (h g : Fin (2 * m) → ℕ)
     (hne : (supp h).Nonempty ∨ (supp g).Nonempty) :
     (2 : ℤ) ^ (2 * padicValNat 2 ((2 * m).factorial) + s2 m + 1) ∣
       (2 : ℤ) ^ (2 * (supp h).card + 2 * (supp g).card) *
@@ -2218,7 +2314,7 @@ theorem col_bound_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
 
 /-- **GF4** The general theorem (assembly as in `Main.permanent_ne_zero_family`). -/
 theorem permanent_ne_zero_gen (m : ℕ) (hm : m % 2 = 1) (hw : Weights m)
-    (hcap : ∀ i, 3 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) :
+    (hcap : ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1) :
     (OMA.S_oeis_a397445.krawtchouk (4 * m)).permanent ≠ 0 := by
   have hm1 : 1 ≤ m := by omega
   obtain ⟨f, hper, hf⟩ := OMA.R_oeis_a397445_R1_H1_R1.paired_blocks_cert m
@@ -2514,9 +2610,20 @@ theorem hcap_of_cap (m : ℕ)
   rw [show 4 * m - 4 * i = 4 * (m - i) by omega, padicValNat.mul (by norm_num) (by omega), h4] at h
   omega
 
+/-- Cap for `t ≥ 28` only gives the cap `v₂ (m - i) ≤ 3i + 1` for odd `i ≥ 7` (`hcap7`). -/
+theorem hcap7_of_cap28 (m : ℕ)
+    (hc : ∀ t : ℕ, t % 8 = 4 → 28 ≤ t → t < 4 * m → padicValNat 2 (4 * m - t) ≤ 3 * t / 4 + 3) :
+    ∀ i, 7 ≤ i → i % 2 = 1 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1 := by
+  intro i hi7 hi him
+  have h := hc (4 * i) (by omega) (by omega) (by omega)
+  have h4 : padicValNat 2 4 = 2 := by
+    rw [show (4 : ℕ) = 2 ^ 2 by norm_num, padicValNat.prime_pow]
+  rw [show 4 * m - 4 * i = 4 * (m - i) by omega, padicValNat.mul (by norm_num) (by omega), h4] at h
+  omega
+
 end KrawDev
 
 theorem OMA.solution : OMA.R_oeis_a397445_R1_H1_R1_H1_R1_H3_R1_H1_R1.H1 := by
   intro n h8 _ _ hw hc
   obtain ⟨m, rfl⟩ : ∃ m, n = 4 * m := ⟨n / 4, by omega⟩
-  exact KrawDev.permanent_ne_zero_gen m (by omega) hw (KrawDev.hcap_of_cap m hc)
+  exact KrawDev.permanent_ne_zero_gen m (by omega) hw (fun i hi => KrawDev.hcap_of_cap m hc i (by omega))
