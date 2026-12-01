@@ -29,6 +29,22 @@ theorem margin_gen (m : ℕ) (hm : m % 2 = 1)
 theorem p3_of_weights (m : ℕ) (hm : m % 2 = 1)
     (hw : ∀ l, 1 ≤ l → l ≤ 4 * m - 1 → padicValNat 2 ((4 * m - 1).choose l) + 2 ≤ l + l % 2) :
     ∀ i, 1 ≤ i → i < m → padicValNat 2 (m - i) ≤ 4 * i - 2 := by
-  sorry
+  intro i hi1 him
+  rcases Nat.even_or_odd i with he | ho
+  · -- `i` even: `m - i` is odd
+    have hnd : ¬ 2 ∣ m - i := by obtain ⟨r, rfl⟩ := he; omega
+    rw [padicValNat.eq_zero_of_not_dvd hnd]
+    exact Nat.zero_le _
+  · -- `i` odd: G4 with `n = 4m`, `i₀ = i`, `e = v₂(m - i)`, then the weight at `l = 4i`
+    have hvi : padicValNat 2 i = 0 :=
+      padicValNat.eq_zero_of_not_dvd (by obtain ⟨r, rfl⟩ := ho; omega)
+    have hdvd : 2 ^ (padicValNat 2 (m - i) + 2) ∣ 4 * m - 4 * i := by
+      have e4 : 4 * m - 4 * i = (m - i) * 4 := by omega
+      rw [e4, pow_add]
+      exact mul_dvd_mul pow_padicValNat_dvd (by norm_num)
+    have hk := kummer_label_bound (4 * m) i (padicValNat 2 (m - i)) hi1 (by omega) hdvd
+    have hwi := hw (4 * i) (by omega) (by omega)
+    have h0 : 4 * i % 2 = 0 := by omega
+    omega
 
 end KrawDev
