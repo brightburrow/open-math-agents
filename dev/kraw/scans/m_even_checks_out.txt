@@ -1,0 +1,20 @@
+m even plan, numeric checks (Sonnet).  Scripts: e1scan.c, e1adv.py, lemmaB.py (+lemmaB_out.txt), robust.py.  E1 := E_col with F1 (a_0 := 0), so E_col = E1 - v2(m).
+
+1. E1 >= 1 ?
+   * actual even non-power m satisfying the weight condition: min E1 = 1 (trivial corner j=0, j'=1)
+     for all such m <= 2000 (windows j,j' <= 200) and all m <= 100000 (windows <= 60).
+   * WITHOUT the weight condition E1 can be 0 or negative (m = 1026: 0; m = 16386: -4), as expected.
+   * BUT weight-OK m with one huge spike at the cap breaks it: m = 16 + 3*2^66 (i* = 16, e = 66 = 4i*-2+v2(i*)): E1 = -1 (j=1, j'=32);
+     m = 32 + 3*2^130 (i* = 32, e = 131 = cap): E1 = -1, e = 130 also fails. i* with v2(i*) <= 3 (2..14, 18..30, 34..48, 64, 96, 128):
+     every e up to the cap passes (E1 >= 1). So the failures occur only within 1-2 of the cap and only for i* = 16, 32 (v2(i*) >= 4)
+     in the range tested. With e <= 3i*+1 the minimum is E1 = 1 (model sequences, i* <= 200).
+   * model sequences (dominant even i*, a_i = min(v2|i-i*|, e), a_0 := 0), P3e cap 4i-2+v2(i): min E1 = 0 (i* = 16, e = 66);
+     Cap 3i+1: min E1 = 1.  Double-spike (odd-case style) not rerun here; expect the same obstruction, so the m-even route also needs a
+     cap of type v2(m-i) <= 3i+1 (EliteDesk's hcap7-style hypothesis).
+2. Lemma B per shape (blocks of 1-2 labelled rows sharing a column, injective column assignment, S_shape exact):
+   even m in {6,10,12,14,20,24,40,48,96}, labels <= 6, <= 4 rows: 1028 shapes x all h/g splits each, no failure:
+   min Etot = E_col + sum(g(k)-2) + v2(S_shape) = 1 (trivial single-block shape).  slackB = v2(S) - a is NEGATIVE for some shapes:
+   -1 (a=1), -2 (a = 2..5), e.g. blocks ((1),(2)) at m = 6, ((1),(6)) at m = 24..96 (v2 S = a-2), ((1),(2),(5),(6)) at m = 12, 20 (v2 S = 0).
+   So Lemma B as "gain >= a - small loss" holds with small loss <= 2 here, and E1 slack covers it.
+3. Robustness: single rows, labels <= 40, even m <= 600 (all) and sample up to 5000: min E = a + 1 (a = 1..7), at label 1.
+   Mixed multisets with >= 4 rows: m = 96 (min 10), 192 (11), 258 (6), 384 (12), 1026 (6), m = 12 with up to 6 rows over {1,2} (7).  None below 1.
