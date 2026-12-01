@@ -10,7 +10,7 @@ Under the cap `v₂(n - t) ≤ 3t/4 + 3` (t ≡ 4 mod 8), i.e. `v₂(m - i) ≤ 
 the primary spike satisfies `e ≤ 3 i* + 1 = 6A + 4`, which leaves slack `≥ i* - 3` against
 every secondary spike (dev/kraw/scans/P3prime.md). This file assembles GC1′ from the cores:
 `core_low_full` (CoreLow), `core_high_lo_small` (j' ≤ 1, CoreHigh), `core_high_lo_big`
-(j' ≥ 2, below; the only new sorry), `core_high_hi'` (CoreHighHi).
+(j' ≥ 2, below), `core_high_hi'` (CoreHighHi).
 -/
 
 namespace KrawDev
