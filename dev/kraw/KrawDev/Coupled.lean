@@ -55,36 +55,6 @@ def Ghigh (e B : ℕ) : ℕ := ∑ t ∈ range B, min (1 + padicValNat 2 (t + 1)
 def Fm (A e k : ℕ) : ℕ :=
   if k ≤ 2 * A + 1 then Mlow A e (k / 2) else Mlow A e A + e + Ghigh e ((k - (2 * A + 2)) / 2)
 
-/-- **GC-model, case `u ≤ i*`** (`u = min ⌈p/2⌉ ⌈(j+j')/2⌉`; the coefficient of `e` is `≥ 0`). -/
-theorem core_low (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
-    (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
-    (hne : 0 < p + p') (hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1) :
-    (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
-        Fm A e ((p' + 1) / 2) ≤
-      3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
-  sorry
-
-/-- **GC-model, case `u > i*`, `j' ≤ i*`** (coefficient of `e` is `-1`). -/
-theorem core_high_lo (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
-    (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
-    (hu : 2 * A + 2 ≤ min ((p + 1) / 2) ((j + j' + 1) / 2)) (hj'A : j' ≤ 2 * A + 1) :
-    (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
-        Fm A e ((p' + 1) / 2) ≤
-      3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
-  sorry
-
-/-- **GC-model, case `u > i*`, `j' > i*`** (coefficient of `e` is `0` or `-1` as `r' ≤ i*` or not). -/
-theorem core_high_hi (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
-    (hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2)
-    (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j') (hjj : j' ≤ j)
-    (hu : 2 * A + 2 ≤ min ((p + 1) / 2) ((j + j' + 1) / 2)) (hj'A : 2 * A + 2 ≤ j') :
-    (j + j' + 1) / 2 + Fm A e ((j + j' + 1) / 2) + 1 + Fm A e ((p + 1) / 2) +
-        Fm A e ((p' + 1) / 2) ≤
-      3 * p / 2 + j + Fm A e j + (3 * p' / 2 + j' + Fm A e j') := by
-  sorry
-
 private lemma aseq_even (A e i : ℕ) (h : i % 2 = 0) : aseq A e i = 0 := by
   unfold aseq
   split_ifs <;> omega
@@ -151,28 +121,7 @@ theorem Fs_eq_Fm (A e k : ℕ) : Fs A e k = Fm A e k := by
   · rw [Fs_high A e k (by omega), Fs_low_exact A e (2 * A + 1) le_rfl,
       show (2 * A + 1) / 2 = A by omega]
 
-/-- **GC1** (from the three exact model cases). -/
-theorem coupled_margin (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2)
-    (hP3 : ∀ i, 1 ≤ i → aseq A e i ≤ 4 * i - 2)
-    (p j p' j' : ℕ) (hj : j ≤ p) (hp : p ≤ 2 * j) (hj' : j' ≤ p') (hp' : p' ≤ 2 * j')
-    (hne : 0 < p + p') :
-    (j + j' + 1) / 2 + Fs A e ((j + j' + 1) / 2) + 1 + Fs A e ((p + 1) / 2) +
-        Fs A e ((p' + 1) / 2) ≤
-      3 * p / 2 + j + Fs A e j + (3 * p' / 2 + j' + Fs A e j') := by
-  wlog hjj : j' ≤ j generalizing p j p' j'
-  · have := this p' j' p j hj' hp' hj hp (by omega) (by omega)
-    rw [show j' + j = j + j' by ring] at this
-    omega
-  have hP3low : ∀ s, s < A → min (1 + padicValNat 2 (A - s)) e ≤ 8 * s + 2 := by
-    intro s hs
-    have := hP3 (2 * s + 1) (by omega)
-    rw [aseq_low A e s hs] at this
-    omega
-  simp only [Fs_eq_Fm]
-  by_cases hu : min ((p + 1) / 2) ((j + j' + 1) / 2) ≤ 2 * A + 1
-  · exact core_low A e p j p' j' he1 he hP3low hj hp hj' hp' hjj hne hu
-  · by_cases hj'A : j' ≤ 2 * A + 1
-    · exact core_high_lo A e p j p' j' he1 he hP3low hj hp hj' hp' hjj (by omega) hj'A
-    · exact core_high_hi A e p j p' j' he1 he hP3low hj hp hj' hp' hjj (by omega) (by omega)
+/-! The original GC1 (`coupled_margin`, P3 only) was false (dev/kraw/scans/GC1_counterexample.md)
+and has been removed with its three case cores; see `coupled_margin_cap` in CoupledFinal.lean. -/
 
 end KrawDev
