@@ -1,6 +1,6 @@
 /* E_G scan for the EVEN model (dominant even index i*=2A, e=v2(m-2A)), n=p+p' rows up to NMAX.
    v(i)=e (i=2A), min(v2|i-2A|,e) (i even != 2A), 0 (i odd);  F(k)=sum_{i<k} v(i); a=v(0).
-   Hypotheses: even weight v(i) <= 4i-2+v2(i) (even i>=2), cap v(i) <= 3i+1 (even i>=8), also at i=2A.
+   Hypotheses: even weight v(i) <= 4i-2+v2(i) (even i>=2), cap v(i) <= 3i+1 (even i>=4), also at i=2A.
    S(p,j)=floor(3p/2)+j+F(j)-F(ceil(p/2)),  E_G = S(p,j)+S(p',j')-q-F(q)+a, q=ceil((j+j')/2).
    Usage: even_eg NMAX slice nslices  (A-slices run in parallel processes). */
 #include <stdio.h>
@@ -20,9 +20,9 @@ static void test(ll A, ll e){
   for(int i=0;i<=W;i++){
     if(i%2) v[i]=0; else if(i==2*A) v[i]=e; else { ll d=v2((ll)i-2*A); v[i]= d<e?d:e; }
     if(i>=2 && i%2==0){ if(v[i] > 4LL*i-2+v2(i)) return; }
-    if(i>=8 && i%2==0){ if(v[i] > 3LL*i+1) return; }
+    if(i>=4 && i%2==0){ if(v[i] > 3LL*i+1) return; }
   }
-  if(2*A>W){ if(A>=1 && e>8*A-2+v2(2*A)) return; if(2*A>=8 && e>6*A+1) return; }
+  if(2*A>W){ if(A>=1 && e>8*A-2+v2(2*A)) return; if(2*A>=4 && e>6*A+1) return; }
   F[0]=0; for(int i=0;i<=W;i++) F[i+1]=F[i]+v[i];
   ll a=v[0]; int cls = a>=3;
   cnt++;

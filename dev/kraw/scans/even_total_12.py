@@ -8,7 +8,7 @@ def weight_ok(m):
     N=4*m-1
     return all(vC(N,k)+2<=k+k%2 for k in range(1,min(N,400)))
 def cap_ok(m):
-    return all(v2(m-i)<=3*i+1 for i in range(8,min(m,80),2))
+    return all(v2(m-i)<=3*i+1 for i in range(4,min(m,80),2))
 def run(m,NMAX):
     F=[0]
     for i in range(NMAX+3): F.append(F[-1]+v2(m-i))

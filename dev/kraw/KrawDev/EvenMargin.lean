@@ -27,7 +27,7 @@ i.e. `E_col + ∑(gK - 2) + τ ≥ 1` (`E_col = ⌊3p/2⌋ + j + F j + ⌊3p'/2�
 theorem margin_even_core_lo_multi (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
-    (hcapE : ∀ i, 8 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
+    (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
     (h g : Fin (2 * m) → ℕ) (hne : (supp h).Nonempty ∨ (supp g).Nonempty)
     (lo : ℕ) (hlo1 : 1 ≤ lo) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
     (hatt : (∃ i, h i ≠ 0 ∧ lo = h i) ∨ (∃ i, g i ≠ 0 ∧ lo = g i))
@@ -53,7 +53,7 @@ i.e. `E_col + ∑(gK - 2) + τ ≥ 1` (`E_col = ⌊3p/2⌋ + j + F j + ⌊3p'/2�
 theorem margin_even_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
-    (hcapE : ∀ i, 8 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
+    (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
     (h g : Fin (2 * m) → ℕ) (hne : (supp h).Nonempty ∨ (supp g).Nonempty)
     (lo : ℕ) (hlo1 : 1 ≤ lo) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
     (hatt : (∃ i, h i ≠ 0 ∧ lo = h i) ∨ (∃ i, g i ≠ 0 ∧ lo = g i))
@@ -81,7 +81,7 @@ theorem margin_even_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
 theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
-    (hcapE : ∀ i, 8 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
+    (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
     (h g : Fin (2 * m) → ℕ) (hne : (supp h).Nonempty ∨ (supp g).Nonempty)
     (lo : ℕ) (hlo1 : 1 ≤ lo) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
     (hatt : (∃ i, h i ≠ 0 ∧ lo = h i) ∨ (∃ i, g i ≠ 0 ∧ lo = g i))
@@ -123,7 +123,7 @@ theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
 theorem permanent_ne_zero_even_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
-    (hcapE : ∀ i, 8 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
+    (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
     :
     (OMA.S_oeis_a397445.krawtchouk (4 * m)).permanent ≠ 0 :=
   permanent_ne_zero_even_lo m hm1 (fun k hk hk' => by have := hw2 k hk hk'; omega)
