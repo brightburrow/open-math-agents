@@ -108,3 +108,13 @@ Then E_G := E_m + a = Σ_sides [⌊3p/2⌋ + j + F_M(j−1) − F_M(r−1)] − 
 (parity of j matters for q). Obstacle: M's P3 (v2(M − i) ≤ 4i − 2) is NOT implied by the even weight condition (it allows
 v2(M − i′) up to 4i′ + 2 + v2(i′+1)), and the all-singleton shapes (p = j) need a different shift. The alternative is a
 from-scratch "shifted" GC1 for the even model (center at an even index), mirroring Coupled/CoreLow/CoreHigh.
+
+## Q is not bounded by a constant; combine with E_G (EliteDesk 03:55Z)
+Q = τ − a + Σ(gK−2) with τ = a + 1 + min_{t∈[lo,K]} [v2 C(N, ⌊t/2⌋) − v2(t+1)] (N = m − 1). So
+Q ≥ max(−a, 1 − ⌊log2(K+1)⌋ + Σ(gK−2)) (using τ ≥ 0 and v2 C ≥ 0). With all labels 1 and n rows, Q can be
+1 − ⌊log2(n+1)⌋ (e.g. a ≥ 3, t = 2^b − 1 ≤ n with C(N, 2^{b−1}−1) odd), so "Q ≥ −2" fails for n ≥ 7, but
+E_G grows there: scratch scan (all-1 labels, n ≤ 70, a = 3..12) gives Etot ≥ 3 for every n ≥ 2.
+For labels < 2^{a+2}: gK − 2 = k + k%2 − 2 exactly (no carries), so Σ(gK−2) ≥ K − 2n + #odd.
+Target lemma for n ≥ 2: **E_G ≥ 1 + min(a, ⌊log2(K+1)⌋ − 1 − Σ(gK−2))**; the binding case is labels in {1,2}:
+E_G ≥ ⌊log2(2n+1)⌋ when a ≥ 3 (E_G ≥ 3 suffices for a ≤ 2). Mac's even_GC1 numerics should report E_G's min vs
+log2(2n+1) for n up to ~64.
