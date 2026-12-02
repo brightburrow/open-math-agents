@@ -4,10 +4,10 @@ import KrawDev.Gen
 /-!
 # EM. The arithmetic of the even family
 
-`margin_even_core` is the pure inequality (in `F k = v₂ (m)_k`) to which `harith` reduces, using
+`margin_even_core_lo` is the pure inequality (in `F k = v₂ (m)_k`) to which `harith` reduces, using
 `(2m-p)!·(2m)_p = (2m)!`, G1 (`v₂ (2m)_p = ⌈p/2⌉ + F ⌈p/2⌉`), G2
 (`C(2m-j-j', m-j)(2m)_{j+j'} = C(2m,m)(m)_j(m)_{j'}`) and `v₂ C(2m,m) = s2 m`.
-Then `permanent_ne_zero_even_of_core`: the only `sorry` of the even chain is `margin_even_core`.
+Then `permanent_ne_zero_even_of_core_lo`: the only `sorry` of the even chain is `margin_even_core_lo`.
 -/
 
 namespace KrawDev
@@ -18,14 +18,16 @@ private lemma descF_ne_em (n k : ℕ) (h : k ≤ n) : n.descFactorial k ≠ 0 :=
   rw [Ne, Nat.descFactorial_eq_zero_iff_lt]; omega
 
 /-- **Core**: with `F k = v₂ (m.descFactorial k)`, `r = ⌈p/2⌉`, `r' = ⌈p'/2⌉`, `q = ⌈(j+j')/2⌉`,
-`G = ∑ gK` over the labelled rows and `τ = tauC (2m) (∑ h + ∑ g)`:
+`G = ∑ gK` over the labelled rows and `τ = tauCL (2m) lo (∑ h + ∑ g)`:
 `q + F q + 1 + F r + F r' + 2(p + p') ≤ ⌊3p/2⌋ + ⌊3p'/2⌋ + j + F j + j' + F j' + G + τ`,
 i.e. `E_col + ∑(gK - 2) + τ ≥ 1` (`E_col = ⌊3p/2⌋ + j + F j + ⌊3p'/2⌋ + j' + F j' - q - F q - F r - F r'`,
 `G - 2(p+p') = ∑ (gK - 2)`). -/
-theorem margin_even_core (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+theorem margin_even_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (h g : Fin (2 * m) → ℕ) (hne : (supp h).Nonempty ∨ (supp g).Nonempty)
+    (lo : ℕ) (hlo1 : 1 ≤ lo) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
+    (hatt : (∃ i, h i ≠ 0 ∧ lo = h i) ∨ (∃ i, g i ≠ 0 ∧ lo = g i))
     (j j' : ℕ) (hj : j ≤ (supp h).card) (hp : (supp h).card ≤ 2 * j)
     (hj' : j' ≤ (supp g).card) (hp' : (supp g).card ≤ 2 * j')
     (hjj : 1 ≤ j + j') (hjm : j ≤ m) (hjm' : j' ≤ m) :
@@ -36,14 +38,16 @@ theorem margin_even_core (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
       3 * (supp h).card / 2 + 3 * (supp g).card / 2 + j + padicValNat 2 (m.descFactorial j) +
         j' + padicValNat 2 (m.descFactorial j') +
         ((∑ i ∈ supp h, gK m (h i)) + ∑ i ∈ supp g, gK m (g i)) +
-        tauC (2 * m) (∑ i, h i + ∑ i, g i) := by
+        tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
   sorry
 
 /-- `harith` from the core. -/
-theorem harith_of_core (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (h g : Fin (2 * m) → ℕ) (hne : (supp h).Nonempty ∨ (supp g).Nonempty)
+    (lo : ℕ) (hlo1 : 1 ≤ lo) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
+    (hatt : (∃ i, h i ≠ 0 ∧ lo = h i) ∨ (∃ i, g i ≠ 0 ∧ lo = g i))
     (j j' : ℕ) (hj : j ≤ (supp h).card) (hp : (supp h).card ≤ 2 * j)
     (hj' : j' ≤ (supp g).card) (hp' : (supp g).card ≤ 2 * j')
     (hjj : 1 ≤ j + j') (hjm : j ≤ m) (hjm' : j' ≤ m) :
@@ -51,10 +55,10 @@ theorem harith_of_core (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
       (∑ i ∈ supp h, gK m (h i)) + (∑ i ∈ supp g, gK m (g i)) + j + j' +
       padicValNat 2 ((2 * m - (supp h).card).factorial) +
       padicValNat 2 ((2 * m - (supp g).card).factorial) +
-      padicValNat 2 ((2 * m - j - j').choose (m - j)) + tauC (2 * m) (∑ i, h i + ∑ i, g i) := by
+      padicValNat 2 ((2 * m - j - j').choose (m - j)) + tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
   have hpm : (supp h).card ≤ 2 * m := by simpa using card_le_univ (supp h)
   have hpm' : (supp g).card ≤ 2 * m := by simpa using card_le_univ (supp g)
-  have hcore := margin_even_core m hm1 hm hw2 h g hne j j' hj hp hj' hp' hjj hjm hjm'
+  have hcore := margin_even_core_lo m hm1 hm hw2 h g hne lo hlo1 hloh hlog hatt j j' hj hp hj' hp' hjj hjm hjm'
   have hD := padicValNat_two_mul_descFactorial m (supp h).card hpm
   have hD' := padicValNat_two_mul_descFactorial m (supp g).card hpm'
   have hDJ := padicValNat_two_mul_descFactorial m (j + j') (by omega)
@@ -78,13 +82,13 @@ theorem harith_of_core (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
   have hl' : 3 * (supp g).card / 2 + ((supp g).card + 1) / 2 = 2 * (supp g).card := by omega
   omega
 
-/-- The even family, with the only `sorry` being `margin_even_core`. -/
-theorem permanent_ne_zero_even_of_core (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+/-- The even family, with the only `sorry` being `margin_even_core_lo`. -/
+theorem permanent_ne_zero_even_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2) :
     (OMA.S_oeis_a397445.krawtchouk (4 * m)).permanent ≠ 0 :=
-  permanent_ne_zero_even m hm1 (fun k hk hk' => by have := hw2 k hk hk'; omega)
-    (fun h g hne j j' hj hp hj' hp' hjj hjm hjm' =>
-      harith_of_core m hm1 hm hw2 h g hne j j' hj hp hj' hp' hjj hjm hjm')
+  permanent_ne_zero_even_lo m hm1 (fun k hk hk' => by have := hw2 k hk hk'; omega)
+    (fun h g lo hlo1 hloh hlog hatt hne j j' hj hp hj' hp' hjj hjm hjm' =>
+      harith_of_core_lo m hm1 hm hw2 h g hne lo hlo1 hloh hlog hatt j j' hj hp hj' hp' hjj hjm hjm')
 
 end KrawDev

@@ -72,6 +72,48 @@ theorem IV_prod_choose {ι : Type*} (s : Finset ι) (hs : s.Nonempty) (k : ι �
     simp only [Finset.prod_cons]
     exact IV_mul (IV_choose (hk a (by simp))) (ih (fun x hx => hk x (by simp [hx])))
 
+/-- DS over an arbitrary nonempty finite index type, with a common lower index `lo`. -/
+theorem distinct_sum_dvd_type_lo (M K lo : ℕ) (hlo : 1 ≤ lo) {X : Type*} [Fintype X] [DecidableEq X]
+    [Nonempty X]
+    (f : X → ℕ → ℤ) (Ks : X → ℕ) (hIV : ∀ x, IVL lo (Ks x) (f x)) (hK1 : ∀ x, lo ≤ Ks x)
+    (hKs : ∑ x, Ks x ≤ K) :
+    (2 : ℤ) ^ tauCL M lo K ∣ ∑ c ∈ injFun M X, ∏ x, f x (c x) := by
+  let e : X ≃ Fin (Fintype.card X) := Fintype.equivFin X
+  have ht : Fintype.card X ≠ 0 := Fintype.card_ne_zero
+  have h := distinct_sum_dvd_lo M K lo hlo (Fintype.card X) (fun b => f (e.symm b))
+    (fun b => Ks (e.symm b))
+    (fun b => hIV _) (fun b => hK1 _) ((le_of_eq (Fintype.sum_equiv e.symm _ _ (fun _ => rfl))).trans hKs) ht
+  convert h using 1
+  refine Finset.sum_nbij' (fun c => fun b => c (e.symm b)) (fun c' => fun x => c' (e x)) ?_ ?_ ?_ ?_ ?_
+  · intro c hc
+    rw [mem_injFun] at hc
+    rw [mem_injTuples]
+    exact ⟨fun b => hc.1 _, fun a b hab => e.symm.injective (hc.2 hab)⟩
+  · intro c hc
+    rw [mem_injTuples] at hc
+    rw [mem_injFun]
+    exact ⟨fun x => hc.1 _, fun a b hab => e.injective (hc.2 hab)⟩
+  · intro c _; funext x; simp
+  · intro c _; funext b; simp
+  · intro c _
+    exact Fintype.prod_equiv e _ _ (fun x => by simp)
+
+theorem IVL_choose {lo k : ℕ} (hlo : 1 ≤ lo) (hk : lo ≤ k) : IVL lo k (fun c => (c.choose k : ℤ)) := by
+  refine ⟨fun t => if t = k then 1 else 0, fun c => ?_⟩
+  simp [Finset.sum_ite_eq', Finset.mem_Icc, hk]
+
+theorem IVL_prod_choose {ι : Type*} {lo : ℕ} (hlo : 1 ≤ lo) (s : Finset ι) (hs : s.Nonempty)
+    (k : ι → ℕ) (hk : ∀ x ∈ s, lo ≤ k x) :
+    IVL lo (∑ x ∈ s, k x) (fun c => ∏ x ∈ s, (c.choose (k x) : ℤ)) := by
+  classical
+  induction hs using Finset.Nonempty.cons_induction with
+  | singleton a => simpa using IVL_choose hlo (hk a (by simp))
+  | cons a s ha hs ih =>
+    rw [Finset.sum_cons]
+    simp only [Finset.prod_cons]
+    have := IVL_mul hlo hlo (IVL_choose hlo (hk a (by simp))) (ih (fun x hx => hk x (by simp [hx])))
+    rwa [max_self] at this
+
 section Rep
 
 variable {α : Type*} [Fintype α] [LinearOrder α]
@@ -420,6 +462,64 @@ theorem shape_sum_dvd_abstract (M K j j' : ℕ) (la : α → ℕ) (lb : β → �
       · have := good_repf2 hφ.1
         rwa [hφ.2] at this
 
+open Classical in
+theorem shape_sum_dvd_abstract_lo (M K lo j j' : ℕ) (hlo : 1 ≤ lo) (la : α → ℕ) (lb : β → ℕ) (hla : ∀ x, lo ≤ la x)
+    (hlb : ∀ y, lo ≤ lb y) (hjj : 1 ≤ j + j') (hK : ∑ x, la x + ∑ y, lb y ≤ K) :
+    (2 : ℤ) ^ tauCL M lo K ∣ ∑ ψ ∈ (A1 M j : Finset (α → ℕ)),
+      ∑ φ ∈ (A2 M j' ψ : Finset (β → ℕ)), PW la lb ψ φ := by
+  rw [← Finset.sum_fiberwise_of_maps_to (s := (A1 M j : Finset (α → ℕ))) (t := Finset.univ)
+    (g := fun ψ => repf ψ) (fun _ _ => Finset.mem_univ _)]
+  apply Finset.dvd_sum
+  intro ρ1 _
+  have hswap : ∑ ψ ∈ (A1 M j : Finset (α → ℕ)).filter (fun ψ => repf ψ = ρ1),
+      ∑ φ ∈ (A2 M j' ψ : Finset (β → ℕ)), PW la lb ψ φ =
+      ∑ ρ2 : β → β, ∑ ψ ∈ (A1 M j : Finset (α → ℕ)).filter (fun ψ => repf ψ = ρ1),
+        ∑ φ ∈ ((A2 M j' ψ : Finset (β → ℕ)).filter (fun φ => repf φ = ρ2)), PW la lb ψ φ := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun ψ _ => ?_
+    exact (Finset.sum_fiberwise_of_maps_to (s := (A2 M j' ψ : Finset (β → ℕ))) (t := Finset.univ)
+      (g := fun φ => repf φ) (fun _ _ => Finset.mem_univ _) _).symm
+  rw [hswap]
+  apply Finset.dvd_sum
+  intro ρ2 _
+  by_cases hgood : Good ρ1 j ∧ Good ρ2 j'
+  · obtain ⟨h1, h2⟩ := hgood
+    rw [pair_sum_eq la lb h1 h2]
+    have : Nonempty ({b : α // ρ1 b = b} ⊕ {b : β // ρ2 b = b}) := by
+      by_cases hj : j = 0
+      · have hpos : 0 < (leaders ρ2).card := by rw [h2.2.2]; omega
+        obtain ⟨b, hb⟩ := Finset.card_pos.1 hpos
+        exact ⟨Sum.inr ⟨b, by simpa [leaders] using hb⟩⟩
+      · have hpos : 0 < (leaders ρ1).card := by rw [h1.2.2]; omega
+        obtain ⟨b, hb⟩ := Finset.card_pos.1 hpos
+        exact ⟨Sum.inl ⟨b, by simpa [leaders] using hb⟩⟩
+    refine distinct_sum_dvd_type_lo M K lo hlo (Sum.elim (blockF ρ1 la) (blockF ρ2 lb))
+      (Sum.elim (blockK ρ1 la) (blockK ρ2 lb)) ?_ ?_ ?_
+    · rintro (b | b)
+      · exact IVL_prod_choose hlo _ ⟨b.1, by simp [b.2]⟩ la (fun y _ => hla y)
+      · exact IVL_prod_choose hlo _ ⟨b.1, by simp [b.2]⟩ lb (fun y _ => hlb y)
+    · rintro (b | b)
+      · show lo ≤ ∑ y ∈ Finset.univ.filter (fun y => ρ1 y = b.1), la y
+        exact le_trans (hla b.1) (Finset.single_le_sum (f := la) (fun _ _ => Nat.zero_le _)
+          (Finset.mem_filter.2 ⟨Finset.mem_univ _, b.2⟩))
+      · show lo ≤ ∑ y ∈ Finset.univ.filter (fun y => ρ2 y = b.1), lb y
+        exact le_trans (hlb b.1) (Finset.single_le_sum (f := lb) (fun _ _ => Nat.zero_le _)
+          (Finset.mem_filter.2 ⟨Finset.mem_univ _, b.2⟩))
+    · rw [Fintype.sum_sum_type]
+      simp only [Sum.elim_inl, Sum.elim_inr]
+      rw [sum_blocks h1.1 la, sum_blocks h2.1 lb]
+      exact hK
+  · rw [Finset.sum_eq_zero (fun ψ hψ => Finset.sum_eq_zero (fun φ hφ => ?_))]
+    · exact dvd_zero _
+    · exfalso
+      apply hgood
+      rw [Finset.mem_filter] at hψ hφ
+      refine ⟨?_, ?_⟩
+      · have := good_repf hψ.1
+        rwa [hψ.2] at this
+      · have := good_repf2 hφ.1
+        rwa [hφ.2] at this
+
 end Pair
 
 section Concrete
@@ -497,6 +597,77 @@ theorem shape_sum_dvd (m : ℕ) (h g : Fin (2 * m) → ℕ) (j j' : ℕ) (hjj : 
     simp only [supp, Finset.sum_filter_ne_zero]
     exact le_refl _
   refine (shape_sum_dvd_abstract (2 * m) _ j j' (fun x : {i // i ∈ supp h} => h x.1)
+    (fun y : {i // i ∈ supp g} => g y.1) hla hlb hjj hK).trans (dvd_of_eq ?_)
+  rw [Finset.sum_sigma', Finset.sum_sigma']
+  symm
+  refine Finset.sum_bij (fun p _ => (⟨fun x => (p.1 x : ℕ), fun y => (p.2 y : ℕ)⟩ :
+    Σ _ : {i // i ∈ supp h} → ℕ, {i // i ∈ supp g} → ℕ)) ?_ ?_ ?_ ?_
+  · intro p hp
+    rw [Finset.mem_sigma] at hp
+    obtain ⟨hp1, hp2⟩ := hp
+    rw [Finset.mem_filter] at hp1 hp2
+    have hAdm1 : ∀ c, (Finset.univ.filter fun y => p.1 y = c).card ≤ 2 := by
+      have := hp1.1; simpa only [Adm, Finset.mem_filter, Finset.mem_univ, true_and] using this
+    have hAdm2 : ∀ c, (Finset.univ.filter fun y => p.2 y = c).card ≤ 2 := by
+      have := hp2.1; simpa only [Adm, Finset.mem_filter, Finset.mem_univ, true_and] using this
+    have hc1 : (Finset.univ.image p.1).card = j := hp1.2
+    have hc2 : (Finset.univ.image p.2).card = j' := hp2.2.1
+    have hd : Disjoint (Finset.univ.image p.1) (Finset.univ.image p.2) := hp2.2.2
+    simp only [Finset.mem_sigma, A1, A2, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range]
+    exact ⟨⟨fun x => (p.1 x).isLt, (fib_val_iff _).1 hAdm1, by rw [card_image_val]; exact hc1⟩,
+      fun y => (p.2 y).isLt, (fib_val_iff _).1 hAdm2, by rw [card_image_val]; exact hc2,
+      (disjoint_image_val _ _).2 hd⟩
+  · intro p hp p' hp' hpp
+    have h1 : p.1 = p'.1 := by
+      funext x; exact Fin.ext (congrFun (Sigma.mk.inj_iff.1 hpp).1 x)
+    have h2 : p.2 = p'.2 := by
+      have := (Sigma.mk.inj_iff.1 hpp).2
+      funext y; exact Fin.ext (congrFun (eq_of_heq this) y)
+    exact Sigma.ext h1 (heq_of_eq h2)
+  · intro q hq
+    simp only [Finset.mem_sigma, A1, A2, Finset.mem_filter, Fintype.mem_piFinset,
+      Finset.mem_range] at hq
+    obtain ⟨⟨hv1, hf1, hc1⟩, hv2, hf2, hc2, hd⟩ := hq
+    let ψ : {i // i ∈ supp h} → Fin (2 * m) := fun x => ⟨q.1 x, hv1 x⟩
+    let φ : {i // i ∈ supp g} → Fin (2 * m) := fun y => ⟨q.2 y, hv2 y⟩
+    have eψ : (fun x => (ψ x : ℕ)) = q.1 := rfl
+    have eφ : (fun y => (φ y : ℕ)) = q.2 := rfl
+    refine ⟨⟨ψ, φ⟩, ?_, ?_⟩
+    · rw [Finset.mem_sigma]
+      refine ⟨Finset.mem_filter.2 ⟨?_, ?_⟩, Finset.mem_filter.2 ⟨?_, ?_, ?_⟩⟩
+      · simp only [Adm, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact (fib_val_iff ψ).2 hf1
+      · show (Finset.univ.image ψ).card = j
+        rw [← card_image_val, eψ]; exact hc1
+      · simp only [Adm, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact (fib_val_iff φ).2 hf2
+      · show (Finset.univ.image φ).card = j'
+        rw [← card_image_val, eφ]; exact hc2
+      · show Disjoint (Finset.univ.image ψ) (Finset.univ.image φ)
+        rw [← disjoint_image_val, eψ, eφ]; exact hd
+    · exact Sigma.ext (by simpa using eψ) (heq_of_eq (by simpa using eφ))
+  · intro p hp
+    rfl
+
+open Classical in
+theorem shape_sum_dvd_lo (m : ℕ) (h g : Fin (2 * m) → ℕ) (lo : ℕ) (hlo1 : 1 ≤ lo)
+    (hlo : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i) (j j' : ℕ) (hjj : 1 ≤ j + j') :
+    (2 : ℤ) ^ tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) ∣
+      ∑ ψ ∈ (Adm h).filter (fun ψ => (img ψ).card = j),
+        ∑ φ ∈ (Adm g).filter (fun φ => (img φ).card = j' ∧ Disjoint (img ψ) (img φ)),
+          wt h ψ * wt g φ := by
+  have hla : ∀ x : {i // i ∈ supp h}, lo ≤ h x.1 := fun x => by
+    have := x.2; simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact hlo _ (by omega)
+  have hlb : ∀ y : {i // i ∈ supp g}, lo ≤ g y.1 := fun y => by
+    have := y.2; simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact hlog _ (by omega)
+  have hK : ∑ x : {i // i ∈ supp h}, h x.1 + ∑ y : {i // i ∈ supp g}, g y.1 ≤
+      ∑ i, h i + ∑ i, g i := by
+    rw [Finset.sum_coe_sort (supp h) h, Finset.sum_coe_sort (supp g) g]
+    simp only [supp, Finset.sum_filter_ne_zero]
+    exact le_refl _
+  refine (shape_sum_dvd_abstract_lo (2 * m) _ lo j j' hlo1 (fun x : {i // i ∈ supp h} => h x.1)
     (fun y : {i // i ∈ supp g} => g y.1) hla hlb hjj hK).trans (dvd_of_eq ?_)
   rw [Finset.sum_sigma', Finset.sum_sigma']
   symm
