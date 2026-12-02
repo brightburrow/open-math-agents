@@ -34,5 +34,12 @@ Mac explore (scans/margin_even_explore_out.txt): C1 E1 ≥ 1 holds; C2 per-row (
 suggested chain: 1 row via C2; ≥ 2 rows via E1 ≥ 3 and the τ gap ≤ 3.
 NEXT: paper proof of margin_even_core_lo (+ cap hypothesis), then Lean.
 
+## Update 2026-12-02 04:25Z
+Even chain: only sorry = EvenQ.EG_bound (Mac's cores). Q lemma proved (cd18a9aac0). hcapE starts at i ≥ 4 (t ≥ 16).
+Split reduction reductions/oeis-a397445.R1.H1.R1.H2.R1.lean ACCEPTED (parent R1.H1.R1 is on main, so it can be filed
+independently). Step solution dev/kraw/step_even_solution.lean (uses KrawDev.EvenCap.hcapE_of_cap16). When EG_bound
+closes: assemble (assemble.py --target KrawDev.EvenCap ... --import OMAReductions.R_oeis_a397445_R1_H1_R1_H2_R1
+--step oeis-a397445.R1.H1.R1.H2.R1.H1 --solution dev/kraw/step_even_solution.lean) + oma check, then file.
+
 ## Rules
 Usage-saving: Sonnet subagents for scans/Lean filling, Haiku for checks/git; specs in dev/kraw/tasks/*.md, short relays; compact at breakpoints.
