@@ -117,4 +117,138 @@ theorem single_row_gain (m k : ℕ) (hm : 1 ≤ m) (hk : 1 ≤ k)
     · rw [Nat.choose_eq_zero_of_lt (by omega : 4 * m - 1 < k), padicValNat.zero]
       omega
 
+theorem tauCL_self (M k : ℕ) : tauCL M k k = padicValNat 2 (M.choose (k + 1)) := by
+  unfold tauCL
+  rw [dif_pos le_rfl]
+  simp
+
+/-- Helper: sums over a label function with a single nonzero entry. -/
+private theorem sum_eq_of_supp_singleton {m : ℕ} (h : Fin (2 * m) → ℕ) (i0 : Fin (2 * m))
+    (hs : supp h = {i0}) : ∑ i, h i = h i0 := by
+  rw [← Finset.sum_filter_ne_zero]
+  have : (Finset.univ.filter fun i => h i ≠ 0) = supp h := rfl
+  rw [this, hs, Finset.sum_singleton]
+
+private theorem sum_eq_zero_of_supp_empty {m : ℕ} (h : Fin (2 * m) → ℕ) (hs : supp h = ∅) :
+    ∑ i, h i = 0 := by
+  rw [← Finset.sum_filter_ne_zero]
+  have : (Finset.univ.filter fun i => h i ≠ 0) = supp h := rfl
+  rw [this, hs, Finset.sum_empty]
+
+/-- The core inequality for a single labelled row, from `single_row_gain` (the `h`-side case). -/
+private theorem core_single_h (m : ℕ) (hm1 : 1 ≤ m)
+    (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
+      padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
+    (h g : Fin (2 * m) → ℕ) (hs : (supp h).card = 1) (hg : supp g = ∅)
+    (j j' : ℕ) (hj : j ≤ (supp h).card) (hp : (supp h).card ≤ 2 * j)
+    (hj' : j' ≤ (supp g).card) (lo : ℕ) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i)
+    (hatt : ∃ i, h i ≠ 0 ∧ lo = h i) :
+    (j + j' + 1) / 2 + padicValNat 2 (m.descFactorial ((j + j' + 1) / 2)) + 1 +
+        padicValNat 2 (m.descFactorial (((supp h).card + 1) / 2)) +
+        padicValNat 2 (m.descFactorial (((supp g).card + 1) / 2)) +
+        2 * ((supp h).card + (supp g).card) ≤
+      3 * (supp h).card / 2 + 3 * (supp g).card / 2 + j + padicValNat 2 (m.descFactorial j) +
+        j' + padicValNat 2 (m.descFactorial j') +
+        ((∑ i ∈ supp h, gK m (h i)) + ∑ i ∈ supp g, gK m (g i)) +
+        tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
+  obtain ⟨i0, hi0⟩ := Finset.card_eq_one.1 hs
+  have hmem : i0 ∈ supp h := by rw [hi0]; simp
+  have hk : h i0 ≠ 0 := by
+    have := hmem; simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact this
+  have hlo : lo = h i0 := by
+    obtain ⟨i, hi, hlo⟩ := hatt
+    have : i ∈ supp h := by simp [supp, hi]
+    rw [hi0, Finset.mem_singleton] at this
+    rw [hlo, this]
+  have hcg : (supp g).card = 0 := by rw [hg]; simp
+  have hj1 : j = 1 := by omega
+  have hj0 : j' = 0 := by omega
+  have hsumh := sum_eq_of_supp_singleton h i0 hi0
+  have hsumg := sum_eq_zero_of_supp_empty g hg
+  have hG : ∑ i ∈ supp h, gK m (h i) = gK m (h i0) := by rw [hi0, Finset.sum_singleton]
+  have hG0 : ∑ i ∈ supp g, gK m (g i) = 0 := by rw [hg, Finset.sum_empty]
+  have hrow := single_row_gain m (h i0) hm1 (Nat.one_le_iff_ne_zero.2 hk)
+    (fun hk' => by have := hw2 (h i0) (Nat.one_le_iff_ne_zero.2 hk) hk'; omega)
+  rw [hsumh, hsumg, hG, hG0, hlo]
+  simp only [add_zero]
+  rw [tauCL_self, hs, hcg, hj1, hj0]
+  simp only [Nat.descFactorial_one, Nat.descFactorial_zero, padicValNat.one]
+  norm_num
+  omega
+
+/-- The core inequality for a single labelled row, from `single_row_gain` (the `g`-side case). -/
+private theorem core_single_g (m : ℕ) (hm1 : 1 ≤ m)
+    (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
+      padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
+    (h g : Fin (2 * m) → ℕ) (hs : (supp g).card = 1) (hg : supp h = ∅)
+    (j j' : ℕ) (hj : j ≤ (supp h).card)
+    (hj' : j' ≤ (supp g).card) (hp' : (supp g).card ≤ 2 * j') (lo : ℕ) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
+    (hatt : ∃ i, g i ≠ 0 ∧ lo = g i) :
+    (j + j' + 1) / 2 + padicValNat 2 (m.descFactorial ((j + j' + 1) / 2)) + 1 +
+        padicValNat 2 (m.descFactorial (((supp h).card + 1) / 2)) +
+        padicValNat 2 (m.descFactorial (((supp g).card + 1) / 2)) +
+        2 * ((supp h).card + (supp g).card) ≤
+      3 * (supp h).card / 2 + 3 * (supp g).card / 2 + j + padicValNat 2 (m.descFactorial j) +
+        j' + padicValNat 2 (m.descFactorial j') +
+        ((∑ i ∈ supp h, gK m (h i)) + ∑ i ∈ supp g, gK m (g i)) +
+        tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
+  obtain ⟨i0, hi0⟩ := Finset.card_eq_one.1 hs
+  have hmem : i0 ∈ supp g := by rw [hi0]; simp
+  have hk : g i0 ≠ 0 := by
+    have := hmem; simp only [supp, Finset.mem_filter, Finset.mem_univ, true_and] at this
+    exact this
+  have hlo : lo = g i0 := by
+    obtain ⟨i, hi, hlo⟩ := hatt
+    have : i ∈ supp g := by simp [supp, hi]
+    rw [hi0, Finset.mem_singleton] at this
+    rw [hlo, this]
+  have hch : (supp h).card = 0 := by rw [hg]; simp
+  have hj0 : j = 0 := by omega
+  have hj1 : j' = 1 := by omega
+  have hsumg := sum_eq_of_supp_singleton g i0 hi0
+  have hsumh := sum_eq_zero_of_supp_empty h hg
+  have hG : ∑ i ∈ supp g, gK m (g i) = gK m (g i0) := by rw [hi0, Finset.sum_singleton]
+  have hG0 : ∑ i ∈ supp h, gK m (h i) = 0 := by rw [hg, Finset.sum_empty]
+  have hrow := single_row_gain m (g i0) hm1 (Nat.one_le_iff_ne_zero.2 hk)
+    (fun hk' => by have := hw2 (g i0) (Nat.one_le_iff_ne_zero.2 hk) hk'; omega)
+  rw [hsumh, hsumg, hG, hG0, hlo]
+  simp only [add_zero, zero_add]
+  rw [tauCL_self, hs, hch, hj1, hj0]
+  simp only [Nat.descFactorial_one, Nat.descFactorial_zero, padicValNat.one]
+  norm_num
+  omega
+
+/-- The single-labelled-row case of `margin_even_core_lo`. -/
+theorem margin_even_core_lo_single (m : ℕ) (hm1 : 1 ≤ m)
+    (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
+      padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
+    (h g : Fin (2 * m) → ℕ) (hn : (supp h).card + (supp g).card = 1)
+    (lo : ℕ) (hloh : ∀ i, h i ≠ 0 → lo ≤ h i) (hlog : ∀ i, g i ≠ 0 → lo ≤ g i)
+    (hatt : (∃ i, h i ≠ 0 ∧ lo = h i) ∨ (∃ i, g i ≠ 0 ∧ lo = g i))
+    (j j' : ℕ) (hj : j ≤ (supp h).card) (hp : (supp h).card ≤ 2 * j)
+    (hj' : j' ≤ (supp g).card) (hp' : (supp g).card ≤ 2 * j') :
+    (j + j' + 1) / 2 + padicValNat 2 (m.descFactorial ((j + j' + 1) / 2)) + 1 +
+        padicValNat 2 (m.descFactorial (((supp h).card + 1) / 2)) +
+        padicValNat 2 (m.descFactorial (((supp g).card + 1) / 2)) +
+        2 * ((supp h).card + (supp g).card) ≤
+      3 * (supp h).card / 2 + 3 * (supp g).card / 2 + j + padicValNat 2 (m.descFactorial j) +
+        j' + padicValNat 2 (m.descFactorial j') +
+        ((∑ i ∈ supp h, gK m (h i)) + ∑ i ∈ supp g, gK m (g i)) +
+        tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
+  rcases (by omega : ((supp h).card = 1 ∧ (supp g).card = 0) ∨
+      ((supp h).card = 0 ∧ (supp g).card = 1)) with ⟨h1, h0⟩ | ⟨h0, h1⟩
+  · have hg : supp g = ∅ := Finset.card_eq_zero.1 h0
+    refine core_single_h m hm1 hw2 h g h1 hg j j' hj hp hj' lo hloh ?_
+    rcases hatt with hh | hh
+    · exact hh
+    · obtain ⟨i, hi, _⟩ := hh
+      exact absurd (by simp [supp, hi] : i ∈ supp g) (by rw [hg]; simp)
+  · have hh : supp h = ∅ := Finset.card_eq_zero.1 h0
+    refine core_single_g m hm1 hw2 h g h1 hh j j' hj hj' hp' lo hlog ?_
+    rcases hatt with hh' | hh'
+    · obtain ⟨i, hi, _⟩ := hh'
+      exact absurd (by simp [supp, hi] : i ∈ supp h) (by rw [hh]; simp)
+    · exact hh'
+
 end KrawDev
