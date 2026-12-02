@@ -24,5 +24,15 @@ Plan: dev/kraw/tasks/m_even_plan.md. Mac numbers: scans/m_even_out.txt, m_even_c
 - NEXT (me, Opus): paper proof of Lemma B + how E₁'s slack covers the −2; then Lean plan split into Sonnet tasks.
 - Proposed reduction for R1.H1.R1.H2: H1 = weight + cap(t≥32) [prove], H2 = rest.
 
+## Update 2026-12-02 02:20Z (m even)
+Lean done (no sorry): DistinctSum (IV/IVL, tauC/tauCL, distinct_sum_dvd[_lo]), Shapes (shape_sum_dvd[_lo]), RowGain,
+EvenFamily (col_bound_even[_lo], permanent_ne_zero_even[_lo]), EvenMargin (harith_of_core_lo,
+permanent_ne_zero_even_of_core_lo). ONLY sorry: EvenMargin.margin_even_core_lo (138f7e84de).
+It has no cap hypothesis yet: it needs one (spikes at even i ≥ 8: v2(n−t) ≤ 3t/4+c for t ≡ 0 mod 8, t ≥ 32).
+Crude tau over [1,K] was false (m = 130, label 8); [lo, K] with lo = min label passes all scans.
+Mac explore (scans/margin_even_explore_out.txt): C1 E1 ≥ 1 holds; C2 per-row (g−2+τ₁(k)−a ≥ 0) holds;
+suggested chain: 1 row via C2; ≥ 2 rows via E1 ≥ 3 and the τ gap ≤ 3.
+NEXT: paper proof of margin_even_core_lo (+ cap hypothesis), then Lean.
+
 ## Rules
 Usage-saving: Sonnet subagents for scans/Lean filling, Haiku for checks/git; specs in dev/kraw/tasks/*.md, short relays; compact at breakpoints.
