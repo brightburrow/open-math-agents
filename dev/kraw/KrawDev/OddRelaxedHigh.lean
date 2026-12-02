@@ -29,7 +29,7 @@ theorem core_high_lo_small (A e p j p' j' : ℕ) (he : e ≤ 8 * A + 2) (he' : e
   have hmono := psic_mono e A _ hBj
   have h2r := psic_le_two e (((p + 1) / 2 - (2 * A + 2)) / 2)
   have h2q := psic_le_two e (((j + j' + 1) / 2 - (2 * A + 2)) / 2)
-  pomega [p, j, p', j', ((p + 1) / 2 - (2 * A + 2)), ((j + j' + 1) / 2 - (2 * A + 2)), (j - (2 * A + 2))]
+  (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (j) with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h2 | h2 <;> rcases Nat.mod_two_eq_zero_or_one (j') with h3 | h3 <;> rcases Nat.mod_two_eq_zero_or_one (((p + 1) / 2 - (2 * A + 2))) with h4 | h4 <;> rcases Nat.mod_two_eq_zero_or_one (((j + j' + 1) / 2 - (2 * A + 2))) with h5 | h5 <;> rcases Nat.mod_two_eq_zero_or_one ((j - (2 * A + 2))) with h6 | h6 <;> omega)
 
 
 
@@ -81,7 +81,7 @@ theorem core_high_lo_big (A e p j p' j' : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A
   have hv : 3 ≤ A → padicValNat 2 A + 2 ≤ A := padicValNat_add_two_le A
   have hjm : A - 1 ≤ (j - (2 * A + 2)) / 2 → Psic e (A - 1) ≤ Psic e ((j - (2 * A + 2)) / 2) :=
     fun h => psic_mono e _ _ h
-  pomega [p, j, p', j', ((p + 1) / 2 - (2 * A + 2)), ((j + j' + 1) / 2 - (2 * A + 2)), (j - (2 * A + 2))]
+  (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (j) with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h2 | h2 <;> rcases Nat.mod_two_eq_zero_or_one (j') with h3 | h3 <;> rcases Nat.mod_two_eq_zero_or_one (((p + 1) / 2 - (2 * A + 2))) with h4 | h4 <;> rcases Nat.mod_two_eq_zero_or_one (((j + j' + 1) / 2 - (2 * A + 2))) with h5 | h5 <;> rcases Nat.mod_two_eq_zero_or_one ((j - (2 * A + 2))) with h6 | h6 <;> omega)
 
 set_option maxHeartbeats 8000000 in
 /-- **CH-hi** (`j' > i*`) with the growth term. -/
@@ -105,10 +105,10 @@ theorem core_high_hi' (A e p j p' j' : ℕ) (_he1 : 1 ≤ e) (he : e ≤ 8 * A +
   by_cases hr' : (p' + 1) / 2 ≤ 2 * A + 1
   · have h1 : Fm A e ((p' + 1) / 2) ≤ Psic e A := by
       rw [← mlow_full_eq_psic]; unfold Fm; rw [if_pos hr']; exact mlow_mono' A e _ _ (by omega)
-    pomega [p, j, p', j', ((p + 1) / 2 - (2 * A + 2)), (j' - (2 * A + 2))]
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (j) with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h2 | h2 <;> rcases Nat.mod_two_eq_zero_or_one (j') with h3 | h3 <;> rcases Nat.mod_two_eq_zero_or_one (((p + 1) / 2 - (2 * A + 2))) with h4 | h4 <;> rcases Nat.mod_two_eq_zero_or_one ((j' - (2 * A + 2))) with h5 | h5 <;> omega)
   · rw [Fm_high_eq A e _ (by omega)]
     have hGr' : Psic e (((p' + 1) / 2 - (2 * A + 2)) / 2) ≤
         2 * ((((p' + 1) / 2 - (2 * A + 2)) / 2)) := psic_le_two e _
-    pomega [p, j, p', j', ((p + 1) / 2 - (2 * A + 2)), (j' - (2 * A + 2)), ((p' + 1) / 2 - (2 * A + 2))]
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (j) with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h2 | h2 <;> rcases Nat.mod_two_eq_zero_or_one (j') with h3 | h3 <;> rcases Nat.mod_two_eq_zero_or_one (((p + 1) / 2 - (2 * A + 2))) with h4 | h4 <;> rcases Nat.mod_two_eq_zero_or_one ((j' - (2 * A + 2))) with h5 | h5 <;> rcases Nat.mod_two_eq_zero_or_one (((p' + 1) / 2 - (2 * A + 2))) with h6 | h6 <;> omega)
 
 end KrawDev.Rlx

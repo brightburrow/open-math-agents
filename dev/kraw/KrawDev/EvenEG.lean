@@ -102,13 +102,13 @@ theorem eg_arith_both (p j p' j' c P P' G N4 Fq Fr Fr' Fj Fj' FQ FR FR' : ℕ)
     (j + j' + 1) / 2 + Fq + Fr + Fr' + c ≤ 3 * p / 2 + 3 * p' / 2 + j + j' + Fj + Fj' := by
   by_cases h1 : j < p <;> by_cases h2 : j' < p'
   · rw [show P = p - 2 by omega, show P' = p' - 2 by omega] at hodd
-    pomega [p, p', j + j']
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (j + j') with h2 | h2 <;> omega)
   · rw [show P = p - 2 by omega, show P' = j' - 1 by omega] at hodd
-    pomega [p, p', j + j']
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (j + j') with h2 | h2 <;> omega)
   · rw [show P = j - 1 by omega, show P' = p' - 2 by omega] at hodd
-    pomega [p, p', j + j']
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (j + j') with h2 | h2 <;> omega)
   · rw [show P = j - 1 by omega, show P' = j' - 1 by omega] at hodd
-    pomega [p, p', j + j']
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (j + j') with h2 | h2 <;> omega)
 
 /-- Model form of the column-count inequality (`a` cancelled): needs `c ≤ (p+p')/4 + 3`. -/
 theorem EG_model (A e : ℕ) (he1 : 1 ≤ e) (he : e ≤ 8 * A + 2) (he' : e ≤ 6 * A + 7)

@@ -4,7 +4,7 @@ import OMAReductions.R_oeis_a397445_R1_H1_R1
 # KrawDev: shared definitions for the half-matrix 2-adic proof
 
 Target family: `n = 4 * m` with `m = 2 ^ b - 1`, i.e. `n = 2 ^ (b + 2) - 4` (12, 28, 60, ...).
-Paper proof: https://claude.ai/artifact/Bq6Ym7mQJx1cbMALNBkR17 (section "Proved on paper").
+Paper proof: https://claude.ai/artifact/Bq6Ym7mQJx1cbMALNBkR17 (section Proved on paper).
 
 Notation used in every file:
 * `μ = 4 * m - 1`, rows of the half matrix are the even rows `2 * i` (`i : Fin (2 * m)`),

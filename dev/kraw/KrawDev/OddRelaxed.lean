@@ -12,14 +12,6 @@ namespace KrawDev.Rlx
 
 open Finset KrawDev
 
-/-- `pomega [x, y, ...]`: split on the parities of the listed naturals, then `omega`. -/
-syntax "pomega" "[" term,* "]" : tactic
-macro_rules
-  | `(tactic| pomega []) => `(tactic| omega)
-  | `(tactic| pomega [$x]) => `(tactic| (rcases Nat.mod_two_eq_zero_or_one $x with h | h <;> omega))
-  | `(tactic| pomega [$x, $xs,*]) =>
-    `(tactic| (rcases Nat.mod_two_eq_zero_or_one $x with h | h <;> pomega [$xs,*]))
-
 theorem psic_ge (K x : ℕ) (hK : 1 ≤ K) : x ≤ Psic K x := by
   rw [psic_formula K x hK]; exact Nat.le_add_right _ _
 
@@ -111,7 +103,7 @@ theorem core_low_bigD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)
       (j / 2 - w / 2 - (u / 2 - 1)) hKK1
     rw [show u / 2 - 1 + (j / 2 - w / 2 - (u / 2 - 1)) = j / 2 - w / 2 by omega] at hsup2
     have hge := psic_ge (min (padicValNat 2 (A - s0) + 1) e) (j / 2 - w / 2 - (u / 2 - 1)) hKK1
-    pomega [p, j, p', j', u, w]
+    (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (j) with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h2 | h2 <;> rcases Nat.mod_two_eq_zero_or_one (j') with h3 | h3 <;> rcases Nat.mod_two_eq_zero_or_one (u) with h4 | h4 <;> rcases Nat.mod_two_eq_zero_or_one (w) with h5 | h5 <;> omega)
 
 private lemma psic_le_two_cl (K x : ℕ) : Psic K x ≤ 2 * x := by
   have h1 : Psic K x ≤ ∑ t ∈ range x, (1 + padicValNat 2 (t + 1)) :=
@@ -175,7 +167,7 @@ theorem core_low_smallD_pure (K s0 p j p' j' : ℕ) (hK1 : 1 ≤ K) (hK : K ≤ 
       (p + 1) / 2 + (j + j' + 1) / 2 := min_add_max _ _
   generalize min ((p + 1) / 2) ((j + j' + 1) / 2) = u at *
   generalize max ((p + 1) / 2) ((j + j' + 1) / 2) = w at *
-  pomega [p, j, p', j', u, w]
+  (rcases Nat.mod_two_eq_zero_or_one (p) with h0 | h0 <;> rcases Nat.mod_two_eq_zero_or_one (j) with h1 | h1 <;> rcases Nat.mod_two_eq_zero_or_one (p') with h2 | h2 <;> rcases Nat.mod_two_eq_zero_or_one (j') with h3 | h3 <;> rcases Nat.mod_two_eq_zero_or_one (u) with h4 | h4 <;> rcases Nat.mod_two_eq_zero_or_one (w) with h5 | h5 <;> omega)
 
 /-- `core_low` when `j ≤ i*` and `D < o - 1`, from CL4. -/
 theorem core_low_smallD (A e p j p' j' : ℕ) (he1 : 1 ≤ e)

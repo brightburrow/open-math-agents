@@ -9,7 +9,7 @@ import KrawDev.Gen
 `margin_even_core_lo` is the pure inequality (in `F k = v₂ (m)_k`) to which `harith` reduces, using
 `(2m-p)!·(2m)_p = (2m)!`, G1 (`v₂ (2m)_p = ⌈p/2⌉ + F ⌈p/2⌉`), G2
 (`C(2m-j-j', m-j)(2m)_{j+j'} = C(2m,m)(m)_j(m)_{j'}`) and `v₂ C(2m,m) = s2 m`.
-Then `permanent_ne_zero_even_of_core_lo`: the only `sorry` left in the even chain is `EG_bound` (in `EvenQ.lean`), used by `margin_even_core_lo_multi` (two or more labelled rows;
+Then `permanent_ne_zero_even_of_core_lo`: the last piece is `EG_bound` (in `EvenQ.lean`, proved in `EvenEG.lean`), used by `margin_even_core_lo_multi` (two or more labelled rows;
 the single-row case is `margin_even_core_lo_single` in `EvenSingle.lean`).
 -/
 
@@ -127,7 +127,7 @@ theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
   have hl' : 3 * (supp g).card / 2 + ((supp g).card + 1) / 2 = 2 * (supp g).card := by omega
   omega
 
-/-- The even family, with the only `sorry` being `EG_bound`. -/
+/-- The even family, (complete: `EG_bound` is proved in `EvenEG.lean`). -/
 theorem permanent_ne_zero_even_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →

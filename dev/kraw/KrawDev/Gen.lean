@@ -3,7 +3,7 @@ import KrawDev.Defs
 /-!
 # G. Settled lemmas for the general odd-`m` case (n ≡ 12, 20, 28 mod 32)
 
-Paper outline: doc section "Toward n ≡ 12, 20, 28 mod 32". These four facts are settled and
+Paper outline: doc section Toward n ≡ 12, 20, 28 mod 32. These four facts are settled and
 independent; the two remaining steps (e-free and e-surviving margin bounds) will use them.
 -/
 

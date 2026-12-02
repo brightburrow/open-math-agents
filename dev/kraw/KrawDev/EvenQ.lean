@@ -7,8 +7,8 @@ import KrawDev.EvenEG
 # EQ. The `Q` lemma for the even family
 
 `Q_lemma`: `G + τ + c ≥ 2n + 1 + a` where `a = v₂ m`, `G = ∑ gK`, `τ = tauCL (2m) lo K` and
-`c = if a ≤ 2 then 3 else log₂ (2n+1) + 1`.  `EG_bound` (the column-count inequality) is left as a
-separate `sorry`.
+`c = if a ≤ 2 then 3 else log₂ (2n+1) + 1`.  `EG_bound` (the column-count inequality) is proved in
+`EvenEG.lean` (`EG_bound_core`).
 -/
 
 namespace KrawDev
