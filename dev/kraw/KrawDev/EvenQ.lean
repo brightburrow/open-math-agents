@@ -1,6 +1,7 @@
 import KrawDev.EvenFamily
 import KrawDev.RowGain
 import KrawDev.DistinctSum
+import KrawDev.EvenEG
 
 /-!
 # EQ. The `Q` lemma for the even family
@@ -299,7 +300,7 @@ theorem Q_lemma (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
 
 
 /-- **`E_G` bound** (the column-count inequality; `F k = v₂ (m)_k`, `a = v₂ m`,
-`c = if a ≤ 2 then 3 else log₂ (2(p+p')+1) + 1`).  Left as the single `sorry`. -/
+`c = if a ≤ 2 then 3 else log₂ (2(p+p')+1) + 1`).  Proved by `EG_bound_core` (EvenEG.lean). -/
 theorem EG_bound (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
@@ -312,8 +313,8 @@ theorem EG_bound (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
         padicValNat 2 (m.descFactorial ((p' + 1) / 2)) +
         (Nat.log 2 (2 * (p + p') + 1) + 1) ≤
       3 * p / 2 + 3 * p' / 2 + j + padicValNat 2 (m.descFactorial j) +
-        j' + padicValNat 2 (m.descFactorial j') + padicValNat 2 m := by
-  sorry
+        j' + padicValNat 2 (m.descFactorial j') + padicValNat 2 m :=
+  EG_bound_core m hm1 hm ha3 hcapE p p' j j' hj hp hj' hp' hn hjj hjm hjm'
 
 /-- `Q_lemma` for the two label families `h`, `g`. -/
 theorem Q_even (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
