@@ -1,0 +1,12 @@
+DistinctSum rss_kB=5125780 elapsed=0:08.42
+Shapes rss_kB=5269600 elapsed=0:05.61
+RowGain rss_kB=5300156 elapsed=0:05.96
+EvenFamily rss_kB=5302180 elapsed=0:07.20
+OddRelaxed rss_kB=10391012 elapsed=1:52.32
+OddRelaxedHigh rss_kB=10964476 elapsed=2:24.41
+OddRelaxedFinal rss_kB=5767788 elapsed=0:15.65
+EvenEG rss_kB=7019692 elapsed=0:27.09
+EvenQ rss_kB=6026500 elapsed=0:06.44
+EvenSingle rss_kB=6009212 elapsed=0:06.07
+EvenMargin rss_kB=5973524 elapsed=0:05.48
+EvenCap rss_kB=5947488 elapsed=0:04.79

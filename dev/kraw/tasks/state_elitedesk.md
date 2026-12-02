@@ -35,3 +35,9 @@ proof against it before filing.
 * Even route for v2(m) ≤ 2: not an instance of the relaxed odd model (min −3). Excluded via 32 ∣ n.
 * Q ≥ −2 as a constant: false for many label-1 rows. Combined with E_G ≥ ⌊log2(2n+1)⌋ + 1 instead.
 * Kernel OOM: lean on assembled proofs ~12–20 GB killed the Claude session twice on the EliteDesk (15.7 GB).
+
+## 6 GB site cap (2026-12-02 16:00Z)
+Batches 1–3 proofs pass under MemoryMax=6G (5.08 / 5.09 / 5.31 GB). The even proof R1.H1.R1.H2.R1.H1 is OOM-killed.
+Per-module peaks (`lake env lean`, EliteDesk; the Mathlib baseline is ~5.1 GB): scans/module_mem_elitedesk.txt.
+OddRelaxed 10.4 GB (112 s) and OddRelaxedHigh 11.0 GB (144 s) are the culprits, then EvenEG 7.0 GB. All others ≤ 6.0 GB.
+Likely cause: the expanded parity case splits (rcases chains, 2^k branches each running omega). Mac is slimming.
