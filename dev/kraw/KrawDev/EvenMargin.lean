@@ -1,4 +1,5 @@
 import KrawDev.EvenFamily
+import KrawDev.EvenQ
 import KrawDev.EvenSingle
 import KrawDev.Gen
 
@@ -8,7 +9,7 @@ import KrawDev.Gen
 `margin_even_core_lo` is the pure inequality (in `F k = v₂ (m)_k`) to which `harith` reduces, using
 `(2m-p)!·(2m)_p = (2m)!`, G1 (`v₂ (2m)_p = ⌈p/2⌉ + F ⌈p/2⌉`), G2
 (`C(2m-j-j', m-j)(2m)_{j+j'} = C(2m,m)(m)_j(m)_{j'}`) and `v₂ C(2m,m) = s2 m`.
-Then `permanent_ne_zero_even_of_core_lo`: the only `sorry` of the even chain is `margin_even_core_lo_multi` (two or more labelled rows;
+Then `permanent_ne_zero_even_of_core_lo`: the only `sorry` left in the even chain is `EG_bound` (in `EvenQ.lean`), used by `margin_even_core_lo_multi` (two or more labelled rows;
 the single-row case is `margin_even_core_lo_single` in `EvenSingle.lean`).
 -/
 
@@ -43,7 +44,10 @@ theorem margin_even_core_lo_multi (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
         j' + padicValNat 2 (m.descFactorial j') +
         ((∑ i ∈ supp h, gK m (h i)) + ∑ i ∈ supp g, gK m (g i)) +
         tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
-  sorry
+  have hQ := Q_even m hm1 hm hw2 hcapE h g hne lo hloh hlog hatt
+  have hE := EG_bound m hm1 hm hw2 hcapE (supp h).card (supp g).card j j' hj hp hj' hp' hn hjj
+    hjm hjm'
+  omega
 
 /-- **Core**: with `F k = v₂ (m.descFactorial k)`, `r = ⌈p/2⌉`, `r' = ⌈p'/2⌉`, `q = ⌈(j+j')/2⌉`,
 `G = ∑ gK` over the labelled rows and `τ = tauCL (2m) lo (∑ h + ∑ g)`:
@@ -119,7 +123,7 @@ theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
   have hl' : 3 * (supp g).card / 2 + ((supp g).card + 1) / 2 = 2 * (supp g).card := by omega
   omega
 
-/-- The even family, with the only `sorry` being `margin_even_core_lo_multi`. -/
+/-- The even family, with the only `sorry` being `EG_bound`. -/
 theorem permanent_ne_zero_even_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
