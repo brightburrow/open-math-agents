@@ -8,5 +8,5 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 FC="${OMA_FC:-$ROOT/.oma/formal-conjectures}"
 export PATH="$HOME/.elan/bin:$PATH"
 F="$ROOT/dev/kraw/KrawDev/$1.lean"
-cd "$FC" && timeout 1800 lake env lean "$F"; rc=$?
+cd "$FC" && timeout ${OMA_TIMEOUT:-1800} lake env lean "$F"; rc=$?
 echo "exit $rc"
