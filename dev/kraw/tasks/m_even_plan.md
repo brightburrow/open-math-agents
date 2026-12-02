@@ -84,3 +84,19 @@ K = total label sum (both sides). Pieces:
 5. **(A′) arithmetic**: E_col via the shifted low model (F_even(k) = Fm m′ e (k+1)) + Cap3 (e ≤ 6A + 1 for A ≥ 8 in
    the model; n-form: v2(n − t) ≤ 3t/4 + c for t ≡ 0 mod 8, t ≥ 32, c to fix) + the τ and row bonuses.
 Order: DS (Sonnet, self-contained) ‖ RowGain (Sonnet) ‖ (A′) paper (me); then Shapes, ColBoundEven, assembly.
+
+## margin_even_core_lo: findings (EliteDesk 02:40Z)
+* **Single row (C2) is PROVED on paper, no weight needed:** E = 1 − a there, τ = v2 C(2m, k+1), and with N = m − 1,
+  y = ⌊k/2⌋, x = ⌊y/2⌋ (so ⌊k/4⌋ = x): v2 C(4m−1,k) = v2 C(N,x), v2 C(2m−1,k) = v2 C(N,y) (Kummer; RowGain has the
+  first). C2 ⟺ 2y + [k odd]·0 … reduces via C(N,y)C(y,x) = C(N,x)C(N−x,y−x) to
+  v2 C(N,x) − v2 C(N,y) ≤ v2 C(y,x) ≤ log2(y+1), and then 2y ≥ v2 C(y,x) + v2(y+1) (k odd) / 2y − 1 ≥ v2 C(y,x) (k even).
+* **margin_even_core_lo is FALSE without a cap:** m = 2^33 + 8 (a = 3, weight OK), one side, two rows with labels {1, 32}
+  in ONE column (p = 2, j = 1): E = 3 − a = 0, gK − 2 = 0 for both labels (32 is weight-tight), τ over [1, 33] = 0
+  (t = 15). Total 0. The cap excludes it (v2(m − 8) = 33 > 3·8 + 1). Mechanism: a weight-tight big label k needs
+  v2 C(N, ⌊k/4⌋) ≈ k, i.e. a spike v2(m − i) ≈ 4i at some even i ≤ k/4, so the cap kills it for i ≥ 8. Spikes at
+  i ∈ {2, 4, 6} only occur for a ≤ 2, where E's extra slack covers them.
+* So add to margin_even_core_lo / harith_of_core_lo / permanent_ne_zero_even_of_core_lo the hypothesis
+  hcapE : ∀ i, 8 ≤ i → i % 2 = 0 → i < m → v2 (m − i) ≤ 3 i + 1.
+* Next: scan margin_even_core_lo WITH hcapE at adversarial m (weight-tight labels near the cap, a = 1..6) for
+  multi-row shapes with big labels (K ≥ 2^{a+1} − 1, where τ can reach 0), then write the proof:
+  τ ≥ 0 always; the τ = 0 regime needs K ≥ 2^{a+1} − 1, so labels are big or rows are many, and both pay.
