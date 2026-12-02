@@ -18,4 +18,9 @@ theorem hcapE_of_cap16 (m : ℕ)
   rw [show 4 * m - 4 * i = 4 * (m - i) by omega, padicValNat.mul (by norm_num) (by omega), h4] at h
   omega
 
+theorem ha3_of_mod32 (m : ℕ) (h : (4 * m) % 32 = 0) (hm : 0 < m) : 3 ≤ padicValNat 2 m := by
+  haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  rw [← padicValNat_dvd_iff_le (by omega)]
+  omega
+
 end KrawDev

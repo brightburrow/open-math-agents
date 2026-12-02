@@ -26,6 +26,7 @@ private lemma descF_ne_em (n k : ℕ) (h : k ≤ n) : n.descFactorial k ≠ 0 :=
 i.e. `E_col + ∑(gK - 2) + τ ≥ 1` (`E_col = ⌊3p/2⌋ + j + F j + ⌊3p'/2⌋ + j' + F j' - q - F q - F r - F r'`,
 `G - 2(p+p') = ∑ (gK - 2)`). -/
 theorem margin_even_core_lo_multi (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+    (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
@@ -45,8 +46,9 @@ theorem margin_even_core_lo_multi (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
         ((∑ i ∈ supp h, gK m (h i)) + ∑ i ∈ supp g, gK m (g i)) +
         tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
   have hQ := Q_even m hm1 hm hw2 hcapE h g hne lo hloh hlog hatt
-  have hE := EG_bound m hm1 hm hw2 hcapE (supp h).card (supp g).card j j' hj hp hj' hp' hn hjj
+  have hE := EG_bound m hm1 hm ha3 hw2 hcapE (supp h).card (supp g).card j j' hj hp hj' hp' hn hjj
     hjm hjm'
+  rw [if_neg (by omega)] at hQ
   omega
 
 /-- **Core**: with `F k = v₂ (m.descFactorial k)`, `r = ⌈p/2⌉`, `r' = ⌈p'/2⌉`, `q = ⌈(j+j')/2⌉`,
@@ -55,6 +57,7 @@ theorem margin_even_core_lo_multi (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
 i.e. `E_col + ∑(gK - 2) + τ ≥ 1` (`E_col = ⌊3p/2⌋ + j + F j + ⌊3p'/2⌋ + j' + F j' - q - F q - F r - F r'`,
 `G - 2(p+p') = ∑ (gK - 2)`). -/
 theorem margin_even_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+    (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
@@ -78,11 +81,12 @@ theorem margin_even_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
       rcases hne with hne | hne
       · have := Finset.card_pos.mpr hne; omega
       · have := Finset.card_pos.mpr hne; omega
-    exact margin_even_core_lo_multi m hm1 hm hw2 hcapE h g hne lo hlo1 hloh hlog hatt (by omega)
+    exact margin_even_core_lo_multi m hm1 hm ha3 hw2 hcapE h g hne lo hlo1 hloh hlog hatt (by omega)
       j j' hj hp hj' hp' hjj hjm hjm'
 
 /-- `harith` from the core. -/
 theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+    (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
@@ -99,7 +103,7 @@ theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
       padicValNat 2 ((2 * m - j - j').choose (m - j)) + tauCL (2 * m) lo (∑ i, h i + ∑ i, g i) := by
   have hpm : (supp h).card ≤ 2 * m := by simpa using card_le_univ (supp h)
   have hpm' : (supp g).card ≤ 2 * m := by simpa using card_le_univ (supp g)
-  have hcore := margin_even_core_lo m hm1 hm hw2 hcapE h g hne lo hlo1 hloh hlog hatt j j' hj hp hj' hp' hjj hjm hjm'
+  have hcore := margin_even_core_lo m hm1 hm ha3 hw2 hcapE h g hne lo hlo1 hloh hlog hatt j j' hj hp hj' hp' hjj hjm hjm'
   have hD := padicValNat_two_mul_descFactorial m (supp h).card hpm
   have hD' := padicValNat_two_mul_descFactorial m (supp g).card hpm'
   have hDJ := padicValNat_two_mul_descFactorial m (j + j') (by omega)
@@ -125,6 +129,7 @@ theorem harith_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
 
 /-- The even family, with the only `sorry` being `EG_bound`. -/
 theorem permanent_ne_zero_even_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+    (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
@@ -132,6 +137,6 @@ theorem permanent_ne_zero_even_of_core_lo (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 
     (OMA.S_oeis_a397445.krawtchouk (4 * m)).permanent ≠ 0 :=
   permanent_ne_zero_even_lo m hm1 (fun k hk hk' => by have := hw2 k hk hk'; omega)
     (fun h g lo hlo1 hloh hlog hatt hne j j' hj hp hj' hp' hjj hjm hjm' =>
-      harith_of_core_lo m hm1 hm hw2 hcapE h g hne lo hlo1 hloh hlog hatt j j' hj hp hj' hp' hjj hjm hjm')
+      harith_of_core_lo m hm1 hm ha3 hw2 hcapE h g hne lo hlo1 hloh hlog hatt j j' hj hp hj' hp' hjj hjm hjm')
 
 end KrawDev

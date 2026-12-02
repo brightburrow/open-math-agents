@@ -301,6 +301,7 @@ theorem Q_lemma (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
 /-- **`E_G` bound** (the column-count inequality; `F k = v₂ (m)_k`, `a = v₂ m`,
 `c = if a ≤ 2 then 3 else log₂ (2(p+p')+1) + 1`).  Left as the single `sorry`. -/
 theorem EG_bound (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
+    (ha3 : 3 ≤ padicValNat 2 m)
     (hw2 : ∀ k, 1 ≤ k → k ≤ 4 * m - 1 →
       padicValNat 2 ((4 * m - 1).choose k) + 2 ≤ k + k % 2)
     (hcapE : ∀ i, 4 ≤ i → i % 2 = 0 → i < m → padicValNat 2 (m - i) ≤ 3 * i + 1)
@@ -309,7 +310,7 @@ theorem EG_bound (m : ℕ) (hm1 : 1 ≤ m) (hm : m % 2 = 0)
     (j + j' + 1) / 2 + padicValNat 2 (m.descFactorial ((j + j' + 1) / 2)) +
         padicValNat 2 (m.descFactorial ((p + 1) / 2)) +
         padicValNat 2 (m.descFactorial ((p' + 1) / 2)) +
-        (if padicValNat 2 m ≤ 2 then 3 else Nat.log 2 (2 * (p + p') + 1) + 1) ≤
+        (Nat.log 2 (2 * (p + p') + 1) + 1) ≤
       3 * p / 2 + 3 * p' / 2 + j + padicValNat 2 (m.descFactorial j) +
         j' + padicValNat 2 (m.descFactorial j') + padicValNat 2 m := by
   sorry
