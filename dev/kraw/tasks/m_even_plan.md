@@ -100,3 +100,11 @@ Order: DS (Sonnet, self-contained) ‖ RowGain (Sonnet) ‖ (A′) paper (me); t
 * Next: scan margin_even_core_lo WITH hcapE at adversarial m (weight-tight labels near the cap, a = 1..6) for
   multi-row shapes with big labels (K ≥ 2^{a+1} − 1, where τ can reach 0), then write the proof:
   τ ≥ 0 always; the τ = 0 regime needs K ≥ 2^{a+1} − 1, so labels are big or rows are many, and both pay.
+
+## Reduction idea for E (EliteDesk 03:00Z)
+With M = m − 1 (odd): v2(m − i) = v2(M − (i − 1)), so G(k) := F_m(k) − a = Σ_{1≤i<k} v2(m−i) = F_M(k − 1).
+Then E_G := E_m + a = Σ_sides [⌊3p/2⌋ + j + F_M(j−1) − F_M(r−1)] − q − F_M(q−1), and the odd GC1 for M at
+(P, J) = (p − 2, j − 1) (needs p ≥ j + 1, i.e. some column holds two rows; both sides) gives E_G ≥ 8; one side ≥ 4-ish
+(parity of j matters for q). Obstacle: M's P3 (v2(M − i) ≤ 4i − 2) is NOT implied by the even weight condition (it allows
+v2(M − i′) up to 4i′ + 2 + v2(i′+1)), and the all-singleton shapes (p = j) need a different shift. The alternative is a
+from-scratch "shifted" GC1 for the even model (center at an even index), mirroring Coupled/CoreLow/CoreHigh.
