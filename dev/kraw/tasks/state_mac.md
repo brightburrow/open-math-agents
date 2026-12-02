@@ -21,3 +21,11 @@ bucketdp.py (column DP + exact row sums), bucket_r40.py (label-k^r, all r), h2a_
 ## Open / next
 - Numbers for H3.R1.H2 beyond r = 24 and t > 12 (not done); lemma-B closed form / general-r bucket proofs are for Opus.
 - Wait for the EliteDesk's next task; keep reports short and point to files.
+
+## Update (2026-12-02 ~07:20Z)
+- EG_bound (a >= 3) PROVED: KrawDev/EvenEG.lean (`EG_bound_core`), wired into EvenQ.EG_bound (490499b907). Even chain for 8 | m has no sorry.
+- Route: F_m(k+1) = a + F_{m-1}(k) (M = m-1 odd) -> relaxed odd GC1 (OddRelaxed*.lean: cap 6s+7, growth term G, 4G <= p+p', any A) at (P,J) = (max(p-2,j-1), j-1);
+  one-sided singleton uses J = P = p-2; log bound Nat.log 2 (2n+1)+1 <= n/4+3.
+- a <= 2 (n = 8, 16 mod 32): moved to H2 side by EliteDesk. Numerics: odd inequality with the i=2,4 exceptions FAILS (E_odd >= -3), scans/even_reduce.c.
+- Tools: `pomega [x,..]` (parity-split omega) in OddRelaxed.lean; omega on nested /2 and /4 needs plain variables for the /4 terms (see eg_arith_both).
+- Idle; waiting for the next task.
